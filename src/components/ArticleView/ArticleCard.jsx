@@ -5,7 +5,6 @@ import fetchArticleImage from '../../api/fetchArticleImage';
 import fetchArticleEditor from '../../api/fetchArticleEditor';
 import pageNameDecoder from '../../helpers/pageNameDecoder';
 import { useEffect, useState } from 'react';
-// import Button from '../common/Button';
 import fetchArticleDescription from '../../api/fetchArticleDescription';
 import { useTranslation } from 'react-i18next';
 

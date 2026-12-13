@@ -84,9 +84,5 @@
     "feedback": "反馈",
     "developedBy": "由 Kali Academy 开发",
     "kaliAcademy": "Kali Academy"
-  },
-  "button": {
-    "eventRequired": "此按钮需要一个事件处理程序",
-    "textRequired": "您需要添加 'text' 属性"
   }
 } 

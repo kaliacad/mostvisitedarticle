@@ -84,9 +84,5 @@
     "feedback": "التغذية الراجعة",
     "developedBy": "تم التطوير بواسطة Kali Academy",
     "kaliAcademy": "Kali Academy"
-  },
-  "button": {
-    "eventRequired": "تحتاج إلى حدث على هذا الزر",
-    "textRequired": "يجب إضافة خاصية 'text'"
   }
 } 
