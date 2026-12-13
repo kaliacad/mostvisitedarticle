@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import CountryPickList from './CountryPicker';
 import fetchLocation from '../../api/fetchLocation';
+import countries from '../../helpers/countriesIsoCodes';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 
@@ -20,11 +21,23 @@ const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
     useEffect(() => {
         const getLocation = async (lat, lon) => {
             try {
-                const countryCode = await fetchLocation(lat, lon);
+                const location = await fetchLocation(lat, lon);
+                const detectedCountry = location?.countryCode;
+                const detectedContinent = Object.entries(countries).find(
+                    ([continentName, continentCountries]) =>
+                        continentCountries.some(({ code }) => code === detectedCountry) &&
+                        (!location.continent || location.continent === continentName),
+                )?.[0];
+
+                // Keep the default selection if the detected country is not available in the picker.
+                if (!detectedCountry || !detectedContinent) return;
+
+                setCountry(detectedCountry);
+                setContinent(detectedContinent);
 
                 setForm((prevForm) => ({
                     ...prevForm,
-                    country: countryCode,
+                    country: detectedCountry,
                 }));
             } catch (error) {
                 toast.error(t('form.errorLocation'), {

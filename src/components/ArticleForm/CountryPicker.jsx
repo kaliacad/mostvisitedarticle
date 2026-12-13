@@ -1,11 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import countries from '../../helpers/countriesIsoCodes';
 import { Menu } from '../common/Menu';
 import { useTranslation } from 'react-i18next';
 
 export default function CountryPickList({ country, onChangeCountry, defaultCountry, continent, onChangeContinent, defaultContinent }) {
-    const countryRef = useRef(null);
     const { t } = useTranslation();
 
     // Set the default country when the Component is mounted
@@ -15,17 +14,13 @@ export default function CountryPickList({ country, onChangeCountry, defaultCount
         }
     }, [defaultCountry]);
 
-    // Update the country when the continent changes
-    useEffect(() => {
-        onChangeCountry(countryRef.current.value);
-    }, [continent]);
-
     const handleChangeCountry = (country) => {
         onChangeCountry(country);
     };
 
     const handleChangeContinent = (continent) => {
         onChangeContinent(continent);
+        onChangeCountry(countries[continent]?.[0]?.code ?? defaultCountry);
     };
 
     return (
@@ -46,7 +41,6 @@ export default function CountryPickList({ country, onChangeCountry, defaultCount
                 value={country}
                 onChange={handleChangeCountry}
                 defaultValue={defaultCountry}
-                ref={countryRef}
             />
         </div>
     );
