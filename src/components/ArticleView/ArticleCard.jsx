@@ -8,12 +8,14 @@ import { useEffect, useState } from 'react';
 // import Button from '../common/Button';
 import fetchArticleDescription from '../../api/fetchArticleDescription';
 import { useTranslation } from 'react-i18next';
+import getCountryName from '../../helpers/getCountryName';
 
-const ArticleCard = ({ article, project, views_ceil, rank, country }) => {
+const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode, language }) => {
     const [url, setUrl] = useState(null);
     const [editors, setEditors] = useState(null);
     const [description, setDescription] = useState(null);
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const displayCountry = countryCode ? getCountryName(countryCode, language || i18n.resolvedLanguage || i18n.language) : country;
 
     useEffect(() => {
         const fetchImages = async () => {
@@ -64,7 +66,7 @@ const ArticleCard = ({ article, project, views_ceil, rank, country }) => {
                         <span></span>
                     </p>
                     <p>
-                        <span>{t('article.country')}:</span> <span>{country ? country : t('article.notAvailable')}</span>
+                        <span>{t('article.country')}:</span> <span>{displayCountry ? displayCountry : t('article.notAvailable')}</span>
                     </p>
                     <p>
                         <span>{t('article.project')}: </span> <span>{project}</span>
