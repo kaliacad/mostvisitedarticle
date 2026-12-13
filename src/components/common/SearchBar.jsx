@@ -9,7 +9,7 @@ const SearchBar = ({ articles, setFilteredArticles }) => {
         setSearchTerm(value);
 
         if (value !== '') {
-            const filtered = articles.filter((el) => el.article.toLowerCase().includes(value.toLowerCase()));
+            const filtered = articles.filter((el) => el.article.replace(/_/g, ' ').toLowerCase().includes(value.toLowerCase()));
             setFilteredArticles(filtered);
         } else {
             setFilteredArticles(articles);
