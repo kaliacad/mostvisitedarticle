@@ -9,6 +9,7 @@ import fetchPageViewsCount from '../../api/fetchPageViewsCount';
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 /// export default function ArticleViewsGraph() {
+///
 export default function ArticleViewsGraph() {
     const { pages, dateType, project, platform, agent, dates } = useContext(PageViewsContext);
     const [viewData, setViewData] = useState({});
