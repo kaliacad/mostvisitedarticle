@@ -25,7 +25,7 @@ export default function Pages() {
     function deleteItemAtIndex(i) {
         const newPages = [...pages];
         if (i === 0) {
-            newPages.pop();
+            newPages.splice(i, 1);
         } else {
             newPages.splice(i, 1);
         }
