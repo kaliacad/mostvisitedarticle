@@ -9,17 +9,12 @@ import SearchBar from '../components/common/SearchBar';
 import { toast } from 'react-toastify';
 import ArticleCardSkeletton from '../components/ArticleView/ArticleCardSkeletton';
 import getTrueArticles from '../helpers/getTrueArticles';
-import countries from '../helpers/countriesIsoCodes';
+import getCountryName from '../helpers/getCountryName';
 import ListArticlesResult from '../components/ArticleView/ArticleList';
 import { useTranslation } from 'react-i18next';
 
-const getCountryNameByCode = (continent, code) => {
-    const country = countries[continent].find((country) => country.code === code);
-    return country ? country.name : code;
-};
-
 function App() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [loading, setLoading] = useState(false);
     const [articles, setArticles] = useState([]);
     const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -50,7 +45,12 @@ function App() {
                 if (response && response.data && response.data.items && response.data.items.length > 0) {
                     const trueArticles = await getTrueArticles(
                         response.data.items[0].articles.map((art) => {
-                            return { ...art, title: art.article, country: getCountryNameByCode(formData.continent, response.data.items[0].country) };
+                            return {
+                                ...art,
+                                title: art.article,
+                                country: getCountryName(response.data.items[0].country),
+                                countryCode: response.data.items[0].country,
+                            };
                         }),
                     );
                     setArticles(trueArticles);
@@ -311,7 +311,7 @@ function App() {
                                 {view == 'card' && (
                                     <ul className='flex flex-wrap items-center justify-between gap-4 p-3  max-md:flex-col'>
                                         {paginatedItems?.length > 0 &&
-                                            paginatedItems.map(({ article, project, rank, views_ceil, country }) => {
+                                            paginatedItems.map(({ article, project, rank, views_ceil, country, countryCode }) => {
                                                 return (
                                                     <ArticleCard
                                                         key={article}
@@ -320,6 +320,8 @@ function App() {
                                                         rank={rank}
                                                         views_ceil={views_ceil}
                                                         country={country}
+                                                        countryCode={countryCode}
+                                                        language={i18n.resolvedLanguage || i18n.language}
                                                     />
                                                 );
                                             })}
