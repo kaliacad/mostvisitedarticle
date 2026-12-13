@@ -126,7 +126,7 @@ export default function ArticleViewsGraph() {
                     }}
                 />
             ) : (
-                <div className='text-gray-500 text-center py-4'>{t('common.noData', 'No data available')}</div>
+                <div className='text-white text-center py-4'>{t('common.noData', 'No data available')}</div>
             )}
         </div>
     );
