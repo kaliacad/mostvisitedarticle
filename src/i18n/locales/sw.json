@@ -85,9 +85,5 @@
     "feedback": "Maoni",
     "developedBy": "Imetengenezwa na Kali Academy",
     "kaliAcademy": "Kali Academy"
-  },
-  "button": {
-    "eventRequired": "Unahitaji tukio kwenye kitufe hiki",
-    "textRequired": "Unahitaji kuongeza 'text' prop"
   }
 } 

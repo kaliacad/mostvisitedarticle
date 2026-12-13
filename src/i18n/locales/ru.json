@@ -84,9 +84,5 @@
     "feedback": "Обратная связь",
     "developedBy": "Разработано Kali Academy",
     "kaliAcademy": "Kali Academy"
-  },
-  "button": {
-    "eventRequired": "Вам нужен обработчик события для этой кнопки",
-    "textRequired": "Вы должны добавить свойство 'text'"
   }
 } 
