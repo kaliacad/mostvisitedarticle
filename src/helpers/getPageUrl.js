@@ -1,5 +1,5 @@
 const getPageURL = (title, project) => {
-    return `https://${project}.org/wiki/${title}`;
+    return `https://${project}.org/wiki/${encodeURIComponent(title)}`;
 };
 
 export default getPageURL;
