@@ -2,7 +2,7 @@ import { faBook, faCode, faBug, faComment, faUsers, faCopyright } from '@fortawe
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useTranslation } from 'react-i18next';
 
-export function Footer() {
+export function Footer({ imageCredit } = {}) {
     const { t } = useTranslation();
 
     return (
@@ -20,6 +20,15 @@ export function Footer() {
                     <FooterLink href='https://github.com/kaliacad.org/' icon={faUsers} label={t('footer.developedBy')} />
                     <FooterLink href='https://kaliacademy.org/' icon={faCopyright} label={t('footer.kaliAcademy')} />
                 </div>
+                {imageCredit && (
+                    <div className='mt-3 flex flex-wrap justify-center gap-2 text-xs text-gray-500'>
+                        <span>{t('footer.backgroundCredit')}</span>
+                        <a href={imageCredit.url} target='_blank' rel='noopener noreferrer' className='text-blue-600 hover:underline'>
+                            {imageCredit.author}
+                        </a>
+                        <span>• {imageCredit.license}</span>
+                    </div>
+                )}
             </div>
         </footer>
     );
