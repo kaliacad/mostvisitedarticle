@@ -1,0 +1,10 @@
+{
+    "query": {
+        "general": { "mainpage": "Wikipédia:Accueil principal" },
+        "namespaces": {
+            "-1": { "id": -1, "*": "Spécial" },
+            "0": { "id": 0, "*": "" },
+            "4": { "id": 4, "*": "Wikipédia" }
+        }
+    }
+}

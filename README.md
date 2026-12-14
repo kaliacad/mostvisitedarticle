@@ -34,6 +34,19 @@ This web application was developed as part of an intensive workshop with Wikimed
 1. Start the application using the command `npm start`.
 2. Open your web browser and go to the URL [http://localhost:3000](http://localhost:3000).
 
+## End-to-end Tests
+
+Smoke tests open the home page, Top Africa and Page Views in a real browser with [Playwright](https://playwright.dev/). The Wikimedia API responses are mocked with the small JSON files in `e2e/fixtures`, so the tests are fast and need no network.
+
+1. Install the browser once: `pnpm exec playwright install chromium`.
+2. Run the tests: `pnpm test:e2e`. This builds the app, serves it on port 5179 and runs the tests in `e2e/`.
+
+Useful options:
+
+- `pnpm test:e2e --ui` opens Playwright's UI to watch and debug the tests.
+- `pnpm test:e2e --headed` shows the browser while the tests run.
+- `pnpm exec playwright show-report` opens the report of the last run.
+
 ## Usage
 
 1. On the homepage, select the country for which you want to analyze the data.

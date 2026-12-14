@@ -1,0 +1,31 @@
+{
+    "items": [
+        {
+            "project": "fr.wikipedia",
+            "article": "Kinshasa",
+            "granularity": "daily",
+            "timestamp": "2025060100",
+            "access": "all-access",
+            "agent": "user",
+            "views": 1200
+        },
+        {
+            "project": "fr.wikipedia",
+            "article": "Kinshasa",
+            "granularity": "daily",
+            "timestamp": "2025060200",
+            "access": "all-access",
+            "agent": "user",
+            "views": 1350
+        },
+        {
+            "project": "fr.wikipedia",
+            "article": "Kinshasa",
+            "granularity": "daily",
+            "timestamp": "2025060300",
+            "access": "all-access",
+            "agent": "user",
+            "views": 1100
+        }
+    ]
+}

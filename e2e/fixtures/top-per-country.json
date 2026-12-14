@@ -1,0 +1,17 @@
+{
+    "items": [
+        {
+            "country": "CD",
+            "access": "all-access",
+            "year": "2025",
+            "month": "06",
+            "day": "01",
+            "articles": [
+                { "article": "Kinshasa", "project": "fr.wikipedia", "views_ceil": 12000, "rank": 1 },
+                { "article": "Fleuve_Congo", "project": "fr.wikipedia", "views_ceil": 8000, "rank": 2 },
+                { "article": "Patrice_Lumumba", "project": "fr.wikipedia", "views_ceil": 5000, "rank": 3 },
+                { "article": "Spécial:Recherche", "project": "fr.wikipedia", "views_ceil": 4000, "rank": 4 }
+            ]
+        }
+    ]
+}
