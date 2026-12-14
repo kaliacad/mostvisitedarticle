@@ -12,7 +12,9 @@
   },
   "topAfrica": {
     "title": "Top Artikelen in Afrika",
-    "description": "Meest bezochte artikelen in Afrikaanse landen"
+    "description": "Meest bezochte artikelen in Afrikaanse landen",
+    "progress": "Landen laden: {{done}} van {{total}}",
+    "failedCountries": "Deze landen konden niet worden geladen: {{countries}}"
   },
   "pageViews": {
     "title": "Artikel Paginaweergaven",

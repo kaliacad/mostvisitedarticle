@@ -1,6 +1,20 @@
 import axios from 'axios';
 
-async function getWikiInfo(project) {
+// Site info rarely changes, and every article of the same wiki needs it, so fetch it once per wiki
+const cache = new Map();
+
+function getWikiInfo(project) {
+    if (!cache.has(project)) {
+        const info = fetchWikiInfo(project).then((result) => {
+            if (!result) cache.delete(project); // don't keep a failure, try again next time
+            return result ?? { mainpage: '', namespaces: [] };
+        });
+        cache.set(project, info);
+    }
+    return cache.get(project);
+}
+
+async function fetchWikiInfo(project) {
     const MW_API_URL = `https://${project}.org/w/api.php`;
 
     const params = {
@@ -24,10 +38,7 @@ async function getWikiInfo(project) {
             namespaces: namespaces,
         };
     } catch (error) {
-        return {
-            mainpage: '',
-            namespaces: [],
-        };
+        return null;
     }
 }
 

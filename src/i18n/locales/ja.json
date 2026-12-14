@@ -12,7 +12,9 @@
   },
   "topAfrica": {
     "title": "アフリカのトップ記事",
-    "description": "アフリカ諸国で最も訪問された記事"
+    "description": "アフリカ諸国で最も訪問された記事",
+    "progress": "国を読み込み中: {{done}} / {{total}}",
+    "failedCountries": "次の国を読み込めませんでした: {{countries}}"
   },
   "pageViews": {
     "title": "記事ページビュー",

@@ -31,7 +31,10 @@ const fetchTopArticles = async (specification) => {
         const response = await axios.get(END_POINT);
         return response.data;
     } catch (error) {
-        return [];
+        // 404 means the country has no published data for that day, which is normal for small countries
+        if (error.response?.status === 404) return [];
+        // Anything else (network error, rate limit, server error) is a real failure the caller should report
+        throw error;
     }
 };
 

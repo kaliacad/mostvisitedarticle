@@ -12,7 +12,9 @@
   },
   "topAfrica": {
     "title": "非洲热门文章",
-    "description": "非洲国家最受欢迎的文章"
+    "description": "非洲国家最受欢迎的文章",
+    "progress": "正在加载国家：{{done}} / {{total}}",
+    "failedCountries": "无法加载以下国家：{{countries}}"
   },
   "pageViews": {
     "title": "文章页面浏览量",

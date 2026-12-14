@@ -12,7 +12,9 @@
   },
   "topAfrica": {
     "title": "Makala Bora za Afrika",
-    "description": "Makala zinazotembelewa zaidi katika nchi za Kiafrika"
+    "description": "Makala zinazotembelewa zaidi katika nchi za Kiafrika",
+    "progress": "Inapakia nchi: {{done}} kati ya {{total}}",
+    "failedCountries": "Nchi hizi hazikuweza kupakiwa: {{countries}}"
   },
   "pageViews": {
     "title": "Macho ya Ukurasa wa Makala",

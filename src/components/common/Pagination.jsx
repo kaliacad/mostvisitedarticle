@@ -11,9 +11,10 @@ Where:
 Testez la fonctionnalité avec la route "/exemple_pagination"
 */
 
-const Pagination = ({ items, itemsPerPage, onPageChange, onCurrentChange, currentPage, totalPages }) => {
+// Set resetOnItemsChange to false for a list that grows while it loads, so the reader stays on their page
+const Pagination = ({ items, itemsPerPage, onPageChange, onCurrentChange, currentPage, totalPages, resetOnItemsChange = true }) => {
     useEffect(() => {
-        onCurrentChange(1);
+        if (resetOnItemsChange) onCurrentChange(1);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [items, itemsPerPage]);
 

@@ -12,7 +12,9 @@
   },
   "topAfrica": {
     "title": "अफ्रीका में टॉप लेख",
-    "description": "अफ्रीकी देशों में सबसे ज्यादा देखे गए लेख"
+    "description": "अफ्रीकी देशों में सबसे ज्यादा देखे गए लेख",
+    "progress": "देश लोड हो रहे हैं: {{total}} में से {{done}}",
+    "failedCountries": "ये देश लोड नहीं हो सके: {{countries}}"
   },
   "pageViews": {
     "title": "लेख पेज व्यू",

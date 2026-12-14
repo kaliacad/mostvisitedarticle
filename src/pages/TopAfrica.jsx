@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { fetchTopArticles } from '../api';
 import ArticleCard from '../components/ArticleView/ArticleCard';
 import Loading from '../components/common/loading';
@@ -8,8 +9,25 @@ import DatePicker from '../components/ArticleForm/DatePicker';
 import ArticleCardSkeletton from '../components/ArticleView/ArticleCardSkeletton';
 import getTrueArticles from '../helpers/getTrueArticles';
 import Pagination from '../components/common/Pagination';
+import runWithLimit from '../helpers/runWithLimit';
+import getCountryName from '../helpers/getCountryName';
 
 const africanCountries = countries.Africa;
+// Enough to load quickly without flooding slow connections or the API
+const MAX_CONCURRENT_COUNTRIES = 5;
+
+const toArticles = (countryData) =>
+    Array.isArray(countryData)
+        ? []
+        : countryData.items.flatMap((item) =>
+              item.articles.map((article) => ({
+                  countryCode: item.country,
+                  rank: article.rank,
+                  title: article.article,
+                  views: article.views_ceil,
+                  project: article.project,
+              })),
+          );
 
 const stringifyDate = (date) => {
     const [year, month, day] = date.split('-');
@@ -20,13 +38,19 @@ const stringifyDate = (date) => {
 const getYesterday = () => new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
 export default function Africa() {
+    const { t, i18n } = useTranslation();
+    const language = i18n.resolvedLanguage || i18n.language;
     const [latestDate] = useState(getYesterday);
-    const [data, setData] = useState([]);
     const [date, setDate] = useState(() => stringifyDate(latestDate));
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    // Articles per country code, filled in as each country answers
+    const [resultsByCountry, setResultsByCountry] = useState({});
+    const [failedCountries, setFailedCountries] = useState([]);
+    const [countriesDone, setCountriesDone] = useState(0);
     const [showCard, setShowCard] = useState(true);
-    const [loadingCard, setLoadingCard] = useState(false);
+    const loading = countriesDone < africanCountries.length;
+
+    // Keep the countries in their usual order, whatever order they answer in
+    const data = useMemo(() => africanCountries.flatMap((country) => resultsByCountry[country.code] ?? []), [resultsByCountry]);
 
     // Pagination states
     const [currentPage, setCurrentPage] = useState(1);
@@ -41,75 +65,57 @@ export default function Africa() {
         const value = e.target.value;
         // Ignore a cleared field or a typed date that has no data yet
         if (!value || value > latestDate) return;
-        setLoadingCard(true);
         setDate(stringifyDate(value));
     };
 
+    // Load the countries a few at a time and show each one's articles as soon as it answers
     useEffect(() => {
-        const fetchDataForAllCountries = async () => {
-            try {
-                const allData = await Promise.all(
-                    africanCountries.map((country) =>
-                        fetchTopArticles({
-                            countryCode: country.code,
-                            year: date.year,
-                            month: date.month,
-                            day: date.day,
-                        }),
-                    ),
-                );
+        const controller = new AbortController();
+        const isCurrent = () => !controller.signal.aborted;
+        setResultsByCountry({});
+        setFailedCountries([]);
+        setCountriesDone(0);
 
-                const transformedData = allData.flatMap((countryData) => {
-                    if (!Array.isArray(countryData)) {
-                        return countryData.items.flatMap((item) =>
-                            item.articles.map((article) => ({
-                                countryCode: item.country,
-                                rank: article.rank,
-                                title: article.article,
-                                views: article.views_ceil,
-                                project: article.project,
-                            })),
-                        );
+        runWithLimit(
+            africanCountries,
+            MAX_CONCURRENT_COUNTRIES,
+            async (country) => {
+                try {
+                    const countryData = await fetchTopArticles({ countryCode: country.code, year: date.year, month: date.month, day: date.day });
+                    const articles = toArticles(countryData);
+                    const trueArticles = articles.length > 0 ? await getTrueArticles(articles) : [];
+                    if (isCurrent() && trueArticles.length > 0) {
+                        setResultsByCountry((previous) => ({ ...previous, [country.code]: trueArticles }));
                     }
-                    return [];
-                });
-                const trueArticles = await getTrueArticles(transformedData);
-                setData(trueArticles);
-                setLoading(false);
-                setLoadingCard(false);
-            } catch (error) {
-                setError(error);
-                setLoading(false);
-                setLoadingCard(false);
-            }
-        };
+                } catch {
+                    if (isCurrent()) setFailedCountries((previous) => [...previous, country.code]);
+                } finally {
+                    if (isCurrent()) setCountriesDone((done) => done + 1);
+                }
+            },
+            { signal: controller.signal },
+        );
 
-        fetchDataForAllCountries();
+        return () => controller.abort();
     }, [date]);
 
     // Compute total pages
     const totalPages = Math.ceil(data.length / articlesPerPage);
 
-    // Keep a local slice of current page articles; Pagination component will call onPageChange
+    // Go back to the first page for a new date or layout, but not while the list grows
     useEffect(() => {
-        const initial = data.slice(0, articlesPerPage);
-        setCurrentArticles(initial);
         setCurrentPage(1);
-    }, [data, articlesPerPage]);
+    }, [date, articlesPerPage]);
+
+    const failedCountryNames = new Intl.ListFormat(language, { type: 'conjunction' }).format(
+        africanCountries.filter((country) => failedCountries.includes(country.code)).map((country) => getCountryName(country.code, language)),
+    );
 
     const handlePageChange = (page, paginatedItems) => {
         setCurrentPage(page);
         setCurrentArticles(paginatedItems);
     };
 
-    // Display loading component if data is loading
-    if (loading)
-        return (
-            <div className='flex items-center justify-center w-full h-full m-4'>
-                <Loading />
-            </div>
-        );
-    if (error) return <p>Error: {error.message}</p>;
     return (
         <main>
             <div className='p-4 african'>
@@ -123,13 +129,25 @@ export default function Africa() {
                     <h1 className='text-white'>Top Africa Article: {`${date.day}/${date.month}/${date.year}`}</h1>
                 </div>
 
-                {loadingCard && !showCard && (
+                {loading && (
+                    <p role='status' data-loading-progress className='text-center text-white'>
+                        {t('topAfrica.progress', { done: countriesDone, total: africanCountries.length })}
+                    </p>
+                )}
+                {!loading && failedCountries.length > 0 && (
+                    <p role='alert' data-load-status className='text-center text-yellow-200'>
+                        {t('topAfrica.failedCountries', { countries: failedCountryNames })}
+                    </p>
+                )}
+
+                {/* Placeholders until the first country's articles arrive */}
+                {loading && data.length === 0 && !showCard && (
                     <div className='flex flex-wrap items-center justify-center pt-[2rem] max-md:flex-col'>
                         <Loading />
                     </div>
                 )}
 
-                {loadingCard && showCard && (
+                {loading && data.length === 0 && showCard && (
                     <div>
                         <ul className='flex flex-wrap items-center justify-center pt-[2rem] max-md:flex-col'>
                             {[1, 2, 3].map((e, i) => (
@@ -141,12 +159,12 @@ export default function Africa() {
                     </div>
                 )}
 
-                {!loadingCard &&
+                {data.length > 0 &&
                     (showCard ? (
                         <div className='flex flex-wrap justify-center gap-4 my-9'>
-                            {currentArticles.map((article, index) => (
+                            {currentArticles.map((article) => (
                                 <ArticleCard
-                                    key={index}
+                                    key={`${article.countryCode}-${article.title}`}
                                     article={article.title}
                                     rank={article.rank}
                                     views_ceil={article.views}
@@ -160,7 +178,7 @@ export default function Africa() {
                             <ListArticlesResult articlesData={currentArticles} />
                         </div>
                     ))}
-                {data.length == 0 && (
+                {!loading && data.length === 0 && (
                     <div className='flex justify-center w-full mb-3 text-white'>
                         <p>No Article Post</p>
                     </div>
@@ -174,6 +192,7 @@ export default function Africa() {
                         onCurrentChange={setCurrentPage}
                         currentPage={currentPage}
                         totalPages={totalPages}
+                        resetOnItemsChange={false}
                     />
                 </div>
             </div>
