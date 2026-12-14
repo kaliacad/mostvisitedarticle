@@ -2,10 +2,17 @@ import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageViewsContext from './Context';
 import Interval from './Interval';
+import { toast } from 'react-toastify';
 
 const OptionsForm = () => {
-    const { dateType, setDateType, project, setProject, platform, setPlatform, agent, setAgent } = useContext(PageViewsContext);
+    const { dateType, setDateType, project, setProject, platform, setPlatform, agent, setAgent, link } = useContext(PageViewsContext);
     const { t } = useTranslation();
+
+    const handleCopyUrl = () => {
+        navigator.clipboard
+            .writeText(link)
+            .then(() => toast.success(t('common.linkCopied'), { position: 'top-center', hideProgressBar: true, theme: 'dark' }));
+    };
 
     return (
         <div className='options-form w-1/5 p-4 border border-gray-300 rounded-md bg-white'>
@@ -40,6 +47,9 @@ const OptionsForm = () => {
                     <option value='automated'>Bot</option>
                 </select>
             </div>
+            <button type='button' onClick={handleCopyUrl} className='bg-blue-500 text-white px-4 py-2 rounded w-full mt-2'>
+                {t('pageViews.copyLink')}
+            </button>
         </div>
     );
 };
