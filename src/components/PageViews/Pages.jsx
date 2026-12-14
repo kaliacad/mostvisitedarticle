@@ -193,7 +193,7 @@ export default function Pages() {
                     </span>
                 ))}
             </div>
-            {pages.length === 0 && <div className='text-gray-500'>{t('common.noData')}</div>}
+            {pages.length === 0 && <div className='text-white'>{t('common.noData')}</div>}
         </div>
     );
 }

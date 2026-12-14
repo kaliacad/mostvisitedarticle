@@ -334,7 +334,7 @@ function App() {
                                 </div>
                             </div>
                         ) : (
-                            <div className='text-center text-gray-500 mt-8'>{t('common.noData')}</div>
+                            <div className='text-center text-white mt-8'>{t('common.noData')}</div>
                         )}
                     </div>
                 </div>
