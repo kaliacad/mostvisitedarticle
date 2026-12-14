@@ -12,7 +12,9 @@
   },
   "topAfrica": {
     "title": "Articles en Vedette en Afrique",
-    "description": "Articles les plus visités dans les pays africains"
+    "description": "Articles les plus visités dans les pays africains",
+    "progress": "Chargement des pays : {{done}} sur {{total}}",
+    "failedCountries": "Impossible de charger ces pays : {{countries}}"
   },
   "pageViews": {
     "title": "Vues de Pages d'Articles",

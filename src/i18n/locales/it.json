@@ -12,7 +12,9 @@
   },
   "topAfrica": {
     "title": "Articoli Principali in Africa",
-    "description": "Articoli più visitati nei paesi africani"
+    "description": "Articoli più visitati nei paesi africani",
+    "progress": "Caricamento dei paesi: {{done}} di {{total}}",
+    "failedCountries": "Impossibile caricare questi paesi: {{countries}}"
   },
   "pageViews": {
     "title": "Visualizzazioni Pagine Articoli",
