@@ -11,11 +11,6 @@ import Pagination from '../components/common/Pagination';
 
 const africanCountries = countries.Africa;
 
-const getCountryNameByCode = (code) => {
-    const country = africanCountries.find((country) => country.code === code);
-    return country ? country.name : code;
-};
-
 const stringifyDate = (date) => {
     const [year, month, day] = date.split('-');
     return { year, month, day };
@@ -62,7 +57,7 @@ export default function Africa() {
                     if (!Array.isArray(countryData)) {
                         return countryData.items.flatMap((item) =>
                             item.articles.map((article) => ({
-                                country: getCountryNameByCode(item.country),
+                                countryCode: item.country,
                                 rank: article.rank,
                                 title: article.article,
                                 views: article.views_ceil,
@@ -149,7 +144,7 @@ export default function Africa() {
                                     article={article.title}
                                     rank={article.rank}
                                     views_ceil={article.views}
-                                    country={article.country}
+                                    countryCode={article.countryCode}
                                     project={article.project}
                                 />
                             ))}

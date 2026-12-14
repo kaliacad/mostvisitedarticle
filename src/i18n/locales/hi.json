@@ -84,9 +84,5 @@
     "feedback": "प्रतिक्रिया",
     "developedBy": "Kali Academy द्वारा विकसित",
     "kaliAcademy": "Kali Academy"
-  },
-  "button": {
-    "eventRequired": "आपको इस बटन पर एक इवेंट की आवश्यकता है",
-    "textRequired": "आपको एक 'text' प्रॉप जोड़नी होगी"
   }
 } 

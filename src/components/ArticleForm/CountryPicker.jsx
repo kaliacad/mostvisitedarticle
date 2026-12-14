@@ -1,11 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect } from 'react';
 import countries from '../../helpers/countriesIsoCodes';
+import getCountryName from '../../helpers/getCountryName';
 import { Menu } from '../common/Menu';
 import { useTranslation } from 'react-i18next';
 
 export default function CountryPickList({ country, onChangeCountry, defaultCountry, continent, onChangeContinent, defaultContinent }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const language = i18n.resolvedLanguage || i18n.language;
+    const countryOptions = (countries[continent ?? defaultContinent] || [])
+        .map((country) => ({ value: country.code, label: getCountryName(country.code, language) }))
+        .sort((a, b) => a.label.localeCompare(b.label, language));
 
     // Set the default country when the Component is mounted
     useEffect(() => {
@@ -37,7 +42,7 @@ export default function CountryPickList({ country, onChangeCountry, defaultCount
             <Menu
                 label={t('form.country')}
                 className='country'
-                data={countries[continent ?? defaultContinent].map((el) => ({ value: el.code, label: el.name }))}
+                data={countryOptions}
                 value={country}
                 onChange={handleChangeCountry}
                 defaultValue={defaultCountry}

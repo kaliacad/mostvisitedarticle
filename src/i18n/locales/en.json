@@ -85,9 +85,5 @@
     "feedback": "Feedback",
     "developedBy": "Developed by Kali Academy",
     "kaliAcademy": "Kali Academy"
-  },
-  "button": {
-    "eventRequired": "You need an event on this button",
-    "textRequired": "You have to add a prop 'text'"
   }
 } 

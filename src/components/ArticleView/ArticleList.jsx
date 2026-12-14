@@ -1,8 +1,10 @@
 import getPageURL from '../../helpers/getPageUrl';
 import { useTranslation } from 'react-i18next';
+import getCountryName from '../../helpers/getCountryName';
 
 export default function ListArticlesResult({ articlesData }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const language = i18n.resolvedLanguage || i18n.language;
 
     return (
         <div className='p-4 text-white'>
@@ -24,13 +26,15 @@ export default function ListArticlesResult({ articlesData }) {
                                       {article.rank == 1 && (
                                           <tr className='text-center'>
                                               <td colSpan='5' className='text-xl pt-2 mb-3 border-b border-blue-500 border-solid'>
-                                                  <b>{article.country}</b>
+                                                  <b>{article.countryCode ? getCountryName(article.countryCode, language) : article.country}</b>
                                               </td>
                                           </tr>
                                       )}
                                       <tr key={article.rank}>
                                           <td className='border border-black px-4 py-2 text-center'>{article.rank}</td>
-                                          <td className='border border-black px-4 py-2 text-center'>{article.country}</td>
+                                          <td className='border border-black px-4 py-2 text-center'>
+                                              {article.countryCode ? getCountryName(article.countryCode, language) : article.country}
+                                          </td>
                                           <td className='border border-black px-4 py-2'>
                                               <a
                                                   href={getPageURL(article.title, article.project)}

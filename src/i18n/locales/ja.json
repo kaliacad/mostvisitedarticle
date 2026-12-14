@@ -84,9 +84,5 @@
     "feedback": "フィードバック",
     "developedBy": "Kali Academy 開発",
     "kaliAcademy": "Kali Academy"
-  },
-  "button": {
-    "eventRequired": "このボタンにはイベントが必要です",
-    "textRequired": "'text' プロパティを追加する必要があります"
   }
 } 
