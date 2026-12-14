@@ -10,7 +10,7 @@ Thanks for helping improve Most visited articles! This guide covers the workflow
 git clone https://github.com/<your-username>/mostvisitedarticle   # your fork
 cd mostvisitedarticle
 git checkout develop
-git checkout -b name of the branch you are creating # This creates a branch for you contrubution
+git checkout -b fix/short-description   # a branch for your contribution
 ```
 
 ## 2. Install and run with pnpm
