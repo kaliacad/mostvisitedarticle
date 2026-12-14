@@ -1,8 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import NavBar from './NavBar';
 import { Footer } from './footer';
 import { toast, ToastContainer } from 'react-toastify';
+
+// Shown while a lazily loaded page is downloading
+function PageLoading() {
+    const { t } = useTranslation();
+    return (
+        <div role='status' aria-live='polite' className='flex justify-center items-center min-h-[50vh] text-white text-lg'>
+            {t('common.loading')}
+        </div>
+    );
+}
 
 export default function Layout() {
     const [featuredImage, setFeaturedImage] = useState('');
@@ -46,7 +57,9 @@ export default function Layout() {
             <main role='main' className=' relative'>
                 <NavBar />
                 <div className='main-content'>
-                    <Outlet />
+                    <Suspense fallback={<PageLoading />}>
+                        <Outlet />
+                    </Suspense>
                 </div>
                 <Footer imageCredit={imageCredit} />
                 <div className='bg-black opacity-60 -z-10  absolute top-0 left-0 w-full h-full'></div>

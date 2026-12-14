@@ -1,9 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import Layout from '../components/Layouts';
 import Home from '../pages/Home.jsx';
-import PageViews from '../pages/PageViews.jsx';
-import TopAfrica from '../pages/TopAfrica.jsx';
-import NotFound from '../pages/NotFound.jsx';
+import { PageViews, TopAfrica, NotFound } from '../pages/lazyPages';
 
 const router = createBrowserRouter([
     {
