@@ -42,13 +42,13 @@ const Pagination = ({ items, itemsPerPage, onPageChange, onCurrentChange, curren
 
     return (
         <div className='pagination flex items-center justify-center gap-4 my-4'>
-            <button onClick={handlePrevious} disabled={currentPage === 1} aria-disabled={currentPage === 1} className={buttonClasses}>
+            <button onClick={handlePrevious} disabled={currentPage === 1} className={buttonClasses}>
                 Previous
             </button>
             <span className='mx-4 font-bold text-xl text-white'>
                 Page {currentPage} of {totalPages}
             </span>
-            <button onClick={handleNext} disabled={currentPage === totalPages} aria-disabled={currentPage === totalPages} className={buttonClasses}>
+            <button onClick={handleNext} disabled={currentPage === totalPages} className={buttonClasses}>
                 Next
             </button>
         </div>
