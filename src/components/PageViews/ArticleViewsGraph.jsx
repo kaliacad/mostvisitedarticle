@@ -60,7 +60,7 @@ export default function ArticleViewsGraph() {
                 { bg: 'rgba(230, 159, 0, 0.6)', border: 'rgba(230, 159, 0, 1)' },
                 { bg: 'rgba(86, 180, 233, 0.6)', border: 'rgba(86, 180, 233, 1)' },
                 { bg: 'rgba(0, 158, 115, 0.6)', border: 'rgba(0, 158, 115, 1)' },
-                { bg: 'rgba(240, 228, 66, 0.6)', border: 'rgba(240, 228, 66, 1)' },
+                { bg: 'rgba(51, 34, 136, 0.6)', border: 'rgba(51, 34, 136, 1)' },
                 { bg: 'rgba(0, 114, 178, 0.6)', border: 'rgba(0, 114, 178, 1)' },
                 { bg: 'rgba(213, 94, 0, 0.6)', border: 'rgba(213, 94, 0, 1)' },
                 { bg: 'rgba(204, 121, 167, 0.6)', border: 'rgba(204, 121, 167, 1)' },
