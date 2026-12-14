@@ -56,16 +56,29 @@ export default function ArticleViewsGraph() {
             );
 
             const combinedDates = [...new Set(results.flatMap((data) => data.dates))].sort();
-            const datasets = results.map((data, index) => ({
-                label: decodeURIComponent(data.article),
-                data: combinedDates.map((date) => {
-                    const viewIndex = data.dates.indexOf(date);
-                    return viewIndex !== -1 ? data.counts[viewIndex] : 0;
-                }),
-                fill: false,
-                backgroundColor: `rgba(${75 + index * 50}, 192, 192, 0.6)`,
-                borderColor: `rgba(${75 + index * 50}, 192, 192, 1)`,
-            }));
+            const graphColors = [
+                { bg: 'rgba(230, 159, 0, 0.6)', border: 'rgba(230, 159, 0, 1)' },
+                { bg: 'rgba(86, 180, 233, 0.6)', border: 'rgba(86, 180, 233, 1)' },
+                { bg: 'rgba(0, 158, 115, 0.6)', border: 'rgba(0, 158, 115, 1)' },
+                { bg: 'rgba(240, 228, 66, 0.6)', border: 'rgba(240, 228, 66, 1)' },
+                { bg: 'rgba(0, 114, 178, 0.6)', border: 'rgba(0, 114, 178, 1)' },
+                { bg: 'rgba(213, 94, 0, 0.6)', border: 'rgba(213, 94, 0, 1)' },
+                { bg: 'rgba(204, 121, 167, 0.6)', border: 'rgba(204, 121, 167, 1)' },
+                { bg: 'rgba(0, 0, 0, 0.6)', border: 'rgba(0, 0, 0, 1)' },
+            ];
+            const datasets = results.map((data, index) => {
+                const color = graphColors[index % graphColors.length];
+                return {
+                    label: decodeURIComponent(data.article),
+                    data: combinedDates.map((date) => {
+                        const viewIndex = data.dates.indexOf(date);
+                        return viewIndex !== -1 ? data.counts[viewIndex] : 0;
+                    }),
+                    fill: false,
+                    backgroundColor: color.bg,
+                    borderColor: color.border,
+                };
+            });
 
             setViewData({
                 labels: combinedDates,
