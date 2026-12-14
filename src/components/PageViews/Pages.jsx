@@ -29,12 +29,7 @@ export default function Pages() {
 
     function deleteItemAtIndex(i) {
         const newPages = [...pages];
-        if (i === 0) {
-            newPages.pop();
-        } else {
-            newPages.splice(i, 1);
-        }
-
+        newPages.splice(i, 1);
         setPages(newPages);
     }
 
