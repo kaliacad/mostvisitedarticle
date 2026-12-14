@@ -1,32 +1,36 @@
-## Rapport de Ticket
+## Issue Report / Rapport de Ticket
 
 ### Description
 
+Briefly describe the problem or improvement.
 Décrivez brièvement le problème ou l'amélioration.
 
-### Comportement Attendu
+### Expected Behavior / Comportement Attendu
 
+Describe what you expected to happen.
 Décrivez ce que vous attendiez qu'il se passe.
 
-### Comportement Actuel
+### Current Behavior / Comportement Actuel
 
+Describe what actually happened.
 Décrivez ce qui s'est réellement passé.
 
-### Captures d'écran (si applicable)
+### Screenshots (if applicable) / Captures d'écran (si applicable)
 
+Include screenshots or GIFs if they help explain the problem.
 Incluez des captures d'écran ou des GIFs s'ils aident à expliquer le problème.
 
-### Type de Problème
+### Issue Type / Type de Problème
 
 - [ ] Bug
-- [ ] Demande de Fonctionnalité
-- [ ] Amélioration
+- [ ] Feature Request / Demande de Fonctionnalité
+- [ ] Improvement / Amélioration
 - [ ] Question
-- [ ] Autre (veuillez spécifier)
+- [ ] Other (please specify) / Autre (veuillez spécifier)
 
-### Liste de Vérification
+### Checklist / Liste de Vérification
 
-- [ ] Ce problème n'est pas un doublon.
-- [ ] Toutes les informations requises sont incluses.
+- [ ] This issue is not a duplicate. / Ce problème n'est pas un doublon.
+- [ ] All required information is included. / Toutes les informations requises sont incluses.
 
-Merci !
+Thanks! / Merci !
