@@ -41,7 +41,7 @@ const OptionsForm = () => {
             <div className='form-group'>
                 <label htmlFor='agent'>Agent</label>
                 <select id='agent' value={agent} onChange={(e) => setAgent(e.target.value)}>
-                    <option value='all-agent'>{t('form.allAccess')}</option>
+                    <option value='all-agents'>{t('form.allAccess')}</option>
                     <option value='user'>User</option>
                     <option value='spider'>Spider</option>
                     <option value='automated'>Bot</option>
