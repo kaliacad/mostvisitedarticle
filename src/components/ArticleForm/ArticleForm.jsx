@@ -19,9 +19,15 @@ const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
     const isInitialMount = useRef(true);
 
     useEffect(() => {
+        // A permanent link already specifies the country; never replace it with geolocation.
+        if (countryUrl) return;
+
+        let cancelled = false;
         const getLocation = async (lat, lon) => {
             try {
                 const location = await fetchLocation(lat, lon);
+                if (cancelled) return;
+
                 const detectedCountry = location?.countryCode;
                 const detectedContinent = Object.entries(countries).find(
                     ([continentName, continentCountries]) =>
@@ -40,6 +46,8 @@ const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
                     country: detectedCountry,
                 }));
             } catch (error) {
+                if (cancelled) return;
+
                 toast.error(t('form.errorLocation'), {
                     autoClose: false,
                     position: 'top-right',
@@ -53,10 +61,14 @@ const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
                 (position) => {
+                    if (cancelled) return;
+
                     const { latitude, longitude } = position.coords;
                     getLocation(latitude, longitude);
                 },
                 () => {
+                    if (cancelled) return;
+
                     toast.error(t('form.errorGeolocation'), {
                         autoClose: false,
                         position: 'top-right',
@@ -75,7 +87,10 @@ const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
                 progress: undefined,
             });
         }
-    }, [t]);
+        return () => {
+            cancelled = true;
+        };
+    }, [t, countryUrl]);
 
     const [country, setCountry] = useState('CD');
     const [continent, setContinent] = useState('Africa');
