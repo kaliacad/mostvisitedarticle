@@ -12,19 +12,21 @@ import getTrueArticles from '../helpers/getTrueArticles';
 import getCountryName from '../helpers/getCountryName';
 import ListArticlesResult from '../components/ArticleView/ArticleList';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
+import parsePermanentLink from '../helpers/parsePermanentLink';
 
 function App() {
     const { t, i18n } = useTranslation();
     const [loading, setLoading] = useState(false);
     const [articles, setArticles] = useState([]);
     const [dropdownOpen, setDropdownOpen] = useState(false);
-    const [theUrl] = useState(window.location.origin + window.location.pathname);
+    const [theUrl] = useState(window.location.origin + '/');
     const [newUrl, setNewUrl] = useState('');
     const [paginatedItems, setPaginatedItems] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 10;
-    const [countryFromUrl, setCountryFromUrl] = useState('');
-    const [continentFromUrl, setContinentFromUrl] = useState('');
+    const { id: permanentId } = useParams();
+    const [linkValues] = useState(() => parsePermanentLink(permanentId));
     const [filteredArticles, setFilteredArticles] = useState(articles);
 
     const [view, setView] = useState('card');
@@ -98,23 +100,13 @@ function App() {
         [theUrl, t],
     );
 
+    // Load the permanent link's results once. The form starts with the same values, so it does not submit again.
     useEffect(() => {
-        if (theUrl.includes('permanent')) {
-            const params = theUrl.split('permanent')[1].slice(1).split('_');
-            setCountryFromUrl(params[0]);
-            setContinentFromUrl(params[3]);
-            const date = params[2].split('-');
-            const formData = {};
-            formData.country = params[0];
-            formData.access = params[1];
-            formData.continent = params[3];
-            formData.year = date[0];
-            formData.month = date[1];
-            formData.day = date[2];
-
-            handleSubmit(formData);
+        if (linkValues) {
+            const [year, month, day] = linkValues.date.split('-');
+            handleSubmit({ ...linkValues, year, month, day });
         }
-    }, [theUrl, handleSubmit]);
+    }, [linkValues, handleSubmit]);
 
     async function handleCopyUrl() {
         await navigator.clipboard.writeText(newUrl).then(() =>
@@ -173,7 +165,7 @@ function App() {
             <div className='container mx-auto py-4 mb-8'>
                 <div className='container mx-auto flex_center'>
                     <div className='bg-slate-100 rounded-xl max-md:flex max-md:justify-center'>
-                        <ArticleForm onSubmit={handleSubmit} loading={loading} continentUrl={continentFromUrl} countryUrl={countryFromUrl} />
+                        <ArticleForm onSubmit={handleSubmit} loading={loading} initialValues={linkValues} />
                     </div>
 
                     {loading && (

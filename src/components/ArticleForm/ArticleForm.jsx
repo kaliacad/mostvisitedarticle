@@ -4,20 +4,23 @@ import fetchLocation from '../../api/fetchLocation';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 
-const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
+const ArticleForm = ({ onSubmit, loading, initialValues }) => {
     const [formErrors, setFormErrors] = useState({});
     const today = new Date();
     today.setDate(today.getDate() - 1);
     const yesterdayDate = today.toISOString().split('T')[0];
     const [form, setForm] = useState({
-        country: '',
-        date: yesterdayDate,
-        access: 'all-access',
+        country: initialValues?.country ?? '',
+        date: initialValues?.date ?? yesterdayDate,
+        access: initialValues?.access ?? 'all-access',
     });
     const { t } = useTranslation();
     const isInitialMount = useRef(true);
 
     useEffect(() => {
+        // A permanent link already sets the country, so don't replace it with the user's location
+        if (initialValues) return;
+
         const getLocation = async (lat, lon) => {
             try {
                 const countryCode = await fetchLocation(lat, lon);
@@ -62,10 +65,10 @@ const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
                 progress: undefined,
             });
         }
-    }, [t]);
+    }, [t, initialValues]);
 
-    const [country, setCountry] = useState('CD');
-    const [continent, setContinent] = useState('Africa');
+    const [country, setCountry] = useState(initialValues?.country ?? 'CD');
+    const [continent, setContinent] = useState(initialValues?.continent ?? 'Africa');
 
     // Initialize form with default country when component mounts
     useEffect(() => {
@@ -73,18 +76,6 @@ const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
             setForm((prevForm) => ({ ...prevForm, country }));
         }
     }, [country, form.country]);
-
-    useEffect(() => {
-        (async () => {
-            if (countryUrl) {
-                setCountry(countryUrl);
-                setForm((prevForm) => ({ ...prevForm, country: countryUrl }));
-            }
-            if (continentUrl) {
-                setContinent(continentUrl);
-            }
-        })();
-    }, [countryUrl, continentUrl]);
 
     // Auto-submit when form fields change
     useEffect(() => {
@@ -156,7 +147,7 @@ const ArticleForm = ({ onSubmit, loading, countryUrl, continentUrl }) => {
                             setForm({ ...form, country });
                             setCountry(country);
                         }}
-                        defaultCountry={'CD'}
+                        defaultCountry={initialValues?.country ?? 'CD'}
                         continent={continent}
                         onChangeContinent={(continent) => setContinent(continent)}
                         defaultContinent='Africa'
