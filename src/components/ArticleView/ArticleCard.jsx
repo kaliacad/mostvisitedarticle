@@ -4,17 +4,59 @@ import getPageURL from '../../helpers/getPageUrl';
 import fetchArticleImage from '../../api/fetchArticleImage';
 import fetchArticleEditor from '../../api/fetchArticleEditor';
 import pageNameDecoder from '../../helpers/pageNameDecoder';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import fetchArticleDescription from '../../api/fetchArticleDescription';
 import { useTranslation } from 'react-i18next';
 import getCountryName from '../../helpers/getCountryName';
 
 const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode, language }) => {
     const [url, setUrl] = useState(null);
-    const [editors, setEditors] = useState(null);
+    // undefined while loading, null if the count could not be fetched, otherwise { count, capped }
+    const [editors, setEditors] = useState(undefined);
     const [description, setDescription] = useState(null);
+    const cardRef = useRef(null);
     const { t, i18n } = useTranslation();
-    const displayCountry = countryCode ? getCountryName(countryCode, language || i18n.resolvedLanguage || i18n.language) : country;
+    const displayLanguage = language || i18n.resolvedLanguage || i18n.language;
+    const displayCountry = countryCode ? getCountryName(countryCode, displayLanguage) : country;
+
+    // Counting editors can take several requests, so only do it once the card is visible
+    useEffect(() => {
+        let cancelled = false;
+        setEditors(undefined);
+
+        const loadEditors = async () => {
+            const result = await fetchArticleEditor(project, article);
+            if (!cancelled) setEditors(result);
+        };
+
+        const card = cardRef.current;
+        if (!card || typeof IntersectionObserver === 'undefined') {
+            loadEditors();
+            return () => {
+                cancelled = true;
+            };
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                loadEditors();
+            }
+        });
+        observer.observe(card);
+
+        return () => {
+            cancelled = true;
+            observer.disconnect();
+        };
+    }, [article, project]);
+
+    const formatEditors = () => {
+        if (editors === undefined) return '…';
+        if (editors === null) return t('article.notFound');
+        const count = new Intl.NumberFormat(displayLanguage).format(editors.count);
+        return editors.capped ? `${count}+` : count;
+    };
 
     useEffect(() => {
         const fetchImages = async () => {
@@ -26,14 +68,6 @@ const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode,
             }
         };
 
-        const fetchEditors = async () => {
-            try {
-                const editor = await fetchArticleEditor(project, article);
-                setEditors(editor);
-            } catch (error) {
-                setEditors(null);
-            }
-        };
         const fetchDescript = async () => {
             try {
                 const smallDescript = await fetchArticleDescription(project, article);
@@ -42,12 +76,14 @@ const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode,
                 setDescription(null);
             }
         };
-        fetchEditors();
         fetchImages();
         fetchDescript();
     }, [article, project]);
     return (
-        <div className='article-card flex flex-col bg-[#ffff] hover:shadow-[0px_0px_15px_0px_#718096b8] shadow-[0px_0px_7px_0px_#a9a9a9] duration-500 rounded-md w-full overflow-hidden max-w-[400px]'>
+        <div
+            ref={cardRef}
+            className='article-card flex flex-col bg-[#ffff] hover:shadow-[0px_0px_15px_0px_#718096b8] shadow-[0px_0px_7px_0px_#a9a9a9] duration-500 rounded-md w-full overflow-hidden max-w-[400px]'
+        >
             <div className='card-image-container'>
                 <img src={url ? url : './article-placeholder.png'} alt={article} className='article-image bg-gray-200 !object-cover' />
             </div>
@@ -77,7 +113,7 @@ const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode,
                         <span>{t('article.views')}: </span> <span>{views_ceil}</span>
                     </p>
                     <p>
-                        <span>{t('article.editors')}: </span> <span>{editors ? editors : t('article.notFound')}</span>
+                        <span>{t('article.editors')}: </span> <span>{formatEditors()}</span>
                     </p>
                 </div>
 
