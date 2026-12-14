@@ -16,10 +16,13 @@ const stringifyDate = (date) => {
     return { year, month, day };
 };
 
+// A day's top articles are only published after that day ends (in UTC), so the latest available day is yesterday
+const getYesterday = () => new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+
 export default function Africa() {
-    const today = new Date();
+    const [latestDate] = useState(getYesterday);
     const [data, setData] = useState([]);
-    const [date, setDate] = useState(stringifyDate(today.toISOString().split('T')[0]));
+    const [date, setDate] = useState(() => stringifyDate(latestDate));
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [showCard, setShowCard] = useState(true);
@@ -35,8 +38,11 @@ export default function Africa() {
     };
 
     const handleChange = (e) => {
+        const value = e.target.value;
+        // Ignore a cleared field or a typed date that has no data yet
+        if (!value || value > latestDate) return;
         setLoadingCard(true);
-        setDate(stringifyDate(e.target.value));
+        setDate(stringifyDate(value));
     };
 
     useEffect(() => {
@@ -113,7 +119,7 @@ export default function Africa() {
                     <button onClick={handleClicked} className='px-4 py-2 text-white bg-blue-500 rounded'>
                         Articles List/Article Gallery
                     </button>
-                    <DatePicker onChange={handleChange} />
+                    <DatePicker onChange={handleChange} date={`${date.year}-${date.month}-${date.day}`} max={latestDate} />
                     <h1 className='text-white'>Top Africa Article: {`${date.day}/${date.month}/${date.year}`}</h1>
                 </div>
 
