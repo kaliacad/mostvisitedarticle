@@ -20,7 +20,8 @@
     "selectCountry": "Select Country",
     "selectArticle": "Select Article",
     "selectInterval": "Select Interval",
-    "viewGraph": "View Graph"
+    "viewGraph": "View Graph",
+    "copyLink": "Copy link"
   },
   "common": {
     "loading": "Loading...",

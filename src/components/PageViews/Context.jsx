@@ -13,6 +13,7 @@ const PageViewsContext = createContext({
     setPlatform: () => {},
     agent: 'user',
     setAgent: () => {},
+    link: '',
 });
 
 export default PageViewsContext;
