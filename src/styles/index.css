@@ -27,6 +27,12 @@
     --color-red-500: #ef4444;
     --color-slate-100: #f1f5f9;
     --color-yellow-200: #fef08a;
+
+    /* Tailwind 4's default radius steps, which the screens use until they move to the design tokens */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
 }
 
 /* Tailwind 3 compatibility until the screens move to the design tokens: gray-200 borders and white form fields */

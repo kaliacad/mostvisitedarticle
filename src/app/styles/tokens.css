@@ -1,15 +1,17 @@
 /*
  * The palette is plain CSS variables, so no Tailwind class is made from it: code uses the roles in @theme.
- * Dark mode only changes which palette step each role points to.
+ * The roles carry shadcn's names, so shadcn's components need no edits. Dark mode only changes which palette step each role points to.
  */
 
 @import '@fontsource/poppins/400.css';
 @import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
 @import '@fontsource/poppins/700.css';
 
 /* Palette: Tailwind 4's own scales */
 :root {
     --white: oklch(100% 0 0);
+    --black: oklch(0% 0 0);
 
     --neutral-50: oklch(98.5% 0 0);
     --neutral-100: oklch(97% 0 0);
@@ -78,31 +80,38 @@
 
 @theme {
     /* Colour roles, light theme */
-    --color-page: var(--white);
-    --color-surface: var(--neutral-100);
-    --color-ink: var(--neutral-900);
-    --color-ink-quiet: var(--neutral-600);
-    --color-ink-faint: var(--neutral-400);
-    --color-border: var(--neutral-200);
-    --color-border-strong: var(--neutral-500);
+    --color-background: var(--white);
+    --color-foreground: var(--neutral-900);
+    --color-card: var(--white);
+    --color-card-foreground: var(--neutral-900);
+    --color-popover: var(--white);
+    --color-popover-foreground: var(--neutral-900);
     --color-primary: var(--blue-800);
-    --color-primary-hover: var(--blue-900);
-    --color-on-primary: var(--white);
-    --color-primary-soft: var(--blue-50);
-    --color-secondary: var(--neutral-900);
-    --color-secondary-hover: var(--neutral-100);
-    --color-danger: var(--red-700);
-    --color-on-danger: var(--white);
-    --color-danger-soft: var(--red-50);
+    --color-primary-foreground: var(--white);
+    --color-secondary: var(--neutral-100);
+    --color-secondary-foreground: var(--neutral-900);
+    --color-muted: var(--neutral-100);
+    --color-muted-foreground: var(--neutral-600);
+    --color-accent: var(--neutral-100);
+    --color-accent-foreground: var(--neutral-900);
+    --color-destructive: var(--red-700);
+    --color-destructive-soft: var(--red-50);
     --color-success: var(--green-700);
     --color-success-soft: var(--green-50);
     --color-warning: var(--amber-700);
     --color-warning-soft: var(--amber-50);
-    --color-focus: var(--blue-800);
+    --color-border: var(--neutral-200);
+    --color-input: var(--neutral-500);
+    --color-ring: var(--blue-800);
+
+    /* shadcn's components use these two directly (text on destructive buttons, dialog overlay) */
+    --color-white: var(--white);
+    --color-black: var(--black);
 
     --font-sans: 'Poppins', system-ui, sans-serif;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
+    --font-weight-semibold: 600;
     --font-weight-bold: 700;
 
     --text-xs: 0.75rem;
@@ -129,12 +138,17 @@
 
     --spacing: 0.25rem;
 
-    /* Radius: lg for images and inputs, xl for buttons and menus, 3xl for cards; rounded-full is built in */
-    --radius-lg: 0.5rem;
-    --radius-xl: 0.75rem;
-    --radius-3xl: 1.5rem;
+    /* Radius: sm for images and menu items, md for buttons, inputs and menus, xl for cards */
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
 
-    /* Floating menus only; cards are flat */
+    /* Article cards are flat; the shadows are for shadcn's controls and floating menus */
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
     --breakpoint-sm: 40rem;
@@ -152,26 +166,28 @@
 /* Colour roles, dark theme: follows the system setting */
 @media (prefers-color-scheme: dark) {
     :root {
-        --color-page: var(--neutral-950);
-        --color-surface: var(--neutral-900);
-        --color-ink: var(--neutral-50);
-        --color-ink-quiet: var(--neutral-400);
-        --color-ink-faint: var(--neutral-600);
-        --color-border: var(--neutral-800);
-        --color-border-strong: var(--neutral-500);
+        --color-background: var(--neutral-950);
+        --color-foreground: var(--neutral-50);
+        --color-card: var(--neutral-900);
+        --color-card-foreground: var(--neutral-50);
+        --color-popover: var(--neutral-900);
+        --color-popover-foreground: var(--neutral-50);
         --color-primary: var(--blue-400);
-        --color-primary-hover: var(--blue-300);
-        --color-on-primary: var(--neutral-950);
-        --color-primary-soft: var(--blue-950);
-        --color-secondary: var(--neutral-50);
-        --color-secondary-hover: var(--neutral-800);
-        --color-danger: var(--red-400);
-        --color-on-danger: var(--neutral-950);
-        --color-danger-soft: var(--red-950);
+        --color-primary-foreground: var(--neutral-950);
+        --color-secondary: var(--neutral-800);
+        --color-secondary-foreground: var(--neutral-50);
+        --color-muted: var(--neutral-900);
+        --color-muted-foreground: var(--neutral-400);
+        --color-accent: var(--neutral-800);
+        --color-accent-foreground: var(--neutral-50);
+        --color-destructive: var(--red-400);
+        --color-destructive-soft: var(--red-950);
         --color-success: var(--green-400);
         --color-success-soft: var(--green-950);
         --color-warning: var(--amber-400);
         --color-warning-soft: var(--amber-950);
-        --color-focus: var(--blue-400);
+        --color-border: var(--neutral-800);
+        --color-input: var(--neutral-500);
+        --color-ring: var(--blue-400);
     }
 }
