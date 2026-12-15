@@ -10,4 +10,7 @@ export default defineConfig({
             plugins: [tailwindcss()],
         },
     },
+    test: {
+        include: ['tests/{unit,integration}/**/*.test.{js,jsx}'],
+    },
 });

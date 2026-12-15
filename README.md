@@ -53,7 +53,7 @@ Useful options:
 
 ## Running Tests
 
-Unit tests use [Vitest](https://vitest.dev/) and live in the `tests/` folder, which mirrors the structure of `src/`. Run them with:
+Unit tests use [Vitest](https://vitest.dev/) and live in `tests/unit/`, which mirrors the structure of `src/`. Run them with:
 
 ```bash
 pnpm test
