@@ -25,7 +25,7 @@ module.exports = {
   overrides: [
     {
       // Playwright tests and config run in Node, not in the browser
-      files: ['e2e/**/*.js', 'playwright.config.js'],
+      files: ['tests/e2e/**/*.js', 'playwright.config.js'],
       env: { node: true },
     },
   ],
