@@ -6,6 +6,17 @@ Thanks for helping improve Most visited articles! This guide covers the workflow
 
 Read [docs/architecture.md](docs/architecture.md) and [AGENTS.md](AGENTS.md).
 
+## Contributing a design
+
+Designs are made in the [Etalemi-Mingi Figma file](https://www.figma.com/design/HJIEn8MWdxGsTt9wYOGedL/Etalemi-Mingi). Its Foundations page holds the design tokens of `src/app/styles/tokens.css`, under the same names.
+
+1. Ask for edit access to the file on your Phabricator task.
+2. Design in your own section on the "In progress" page, named after your task, such as `T123456 · Country filter`. Don't edit the Foundations page or the variables.
+3. Use only the file's variables and styles: the colour roles, never a palette colour or a raw value. Start from [shadcn's components](https://ui.shadcn.com/docs/components), and show your screens in light and dark (the dark version uses the `Color · Dark` variables).
+4. Link your section on the task. Once your design is approved, a maintainer moves it to the "Approved" page and locks it.
+
+The code is the source of truth: a new or changed token goes into `tokens.css` first, and the Figma file is then updated to match.
+
 ## 1. Fork, clone and branch from `develop`
 
 `develop` is the default branch, so work from it, never from `main`.
