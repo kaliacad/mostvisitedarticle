@@ -26,7 +26,7 @@ No text is written in a component. Add an English key under your feature's key i
 
 ## Look and components
 
--   Look in [shadcn](https://ui.shadcn.com/docs/components) before writing any UI. Use the components in `src/shared/shadcn/` as shadcn writes them, one export per file: never edit or wrap them. Adjust one use with `className`.
+-   Look in [shadcn](https://ui.shadcn.com/docs/components) before writing any UI. Use the components in `src/shared/shadcn/` as shadcn writes them, one export per file: never edit or wrap them. Adjust one use with `className`. Add a missing component with `pnpm shadcn:add <name>`.
 -   Style only with the design tokens' classes, such as `bg-muted` and `text-muted-foreground`. No raw colour, no arbitrary value such as `p-[13px]`, and no `dark:` class. A missing value becomes a new token.
 
 ## Tests

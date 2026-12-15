@@ -12,6 +12,7 @@
         "preview": "vite preview",
         "test:e2e": "playwright test",
         "test": "vitest run",
+        "shadcn:add": "node scripts/shadcn-add.mjs",
         "prepare": "husky",
         "check:unused-modules": "npx unimported",
         "preinstall": "npx only-allow pnpm"
