@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import CountryPickList from './CountryPicker';
 import fetchLocation from '../../api/fetchLocation';
+import countries from '../../helpers/countriesIsoCodes';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 
@@ -21,15 +22,32 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
         // A permanent link already sets the country, so don't replace it with the user's location
         if (initialValues) return;
 
+        let cancelled = false;
         const getLocation = async (lat, lon) => {
             try {
-                const countryCode = await fetchLocation(lat, lon);
+                const location = await fetchLocation(lat, lon);
+                if (cancelled) return;
+
+                const detectedCountry = location?.countryCode;
+                const detectedContinent = Object.entries(countries).find(
+                    ([continentName, continentCountries]) =>
+                        continentCountries.some(({ code }) => code === detectedCountry) &&
+                        (!location.continent || location.continent === continentName),
+                )?.[0];
+
+                // Keep the default selection if the detected country is not available in the picker.
+                if (!detectedCountry || !detectedContinent) return;
+
+                setCountry(detectedCountry);
+                setContinent(detectedContinent);
 
                 setForm((prevForm) => ({
                     ...prevForm,
-                    country: countryCode,
+                    country: detectedCountry,
                 }));
             } catch (error) {
+                if (cancelled) return;
+
                 toast.error(t('form.errorLocation'), {
                     autoClose: false,
                     position: 'top-right',
@@ -43,10 +61,14 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
                 (position) => {
+                    if (cancelled) return;
+
                     const { latitude, longitude } = position.coords;
                     getLocation(latitude, longitude);
                 },
                 () => {
+                    if (cancelled) return;
+
                     toast.error(t('form.errorGeolocation'), {
                         autoClose: false,
                         position: 'top-right',
@@ -65,6 +87,9 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
                 progress: undefined,
             });
         }
+        return () => {
+            cancelled = true;
+        };
     }, [t, initialValues]);
 
     const [country, setCountry] = useState(initialValues?.country ?? 'CD');
