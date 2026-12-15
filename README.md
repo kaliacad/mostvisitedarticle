@@ -1,38 +1,76 @@
-
 # Most visited articles (Wikimedia)
 
-This web application was developed as part of an intensive workshop with Wikimedia RDC. Its main objective is to filter the available data on Wikimedia and identify the most searched articles in a given country.
+This web application was developed as part of an intensive workshop with Wikimedia RDC. It uses the Wikimedia APIs to show the most visited Wikipedia articles in a given country, and to compare the page views of articles over time.
 
 ## Main Features
 
-- **Data Filtering**: The application uses the Wikimedia API to extract and organize relevant data based on the specified country.
-- **Identification of Most Searched Articles**: Algorithms are implemented to analyze the filtered data and determine the most viewed articles in the selected country.
-- **Intuitive User Interface**: A user-friendly interface allows users to easily view the results of the analysis.
+-   **Top articles by country**: pick a country, a date and a platform to see the most viewed articles there.
+-   **Top Africa**: the most viewed articles in every African country on a given day.
+-   **Page Views**: compare the daily or monthly page views of several articles on a graph.
+-   **Sharing and export**: copy a permanent link to your results, or export them to CSV or JSON.
+-   **13 languages**: the interface is translated with i18next.
 
-##  Usage
+## Getting Started
 
 ### Prerequisites
 
-- Node.js and npm must be installed on your machine.
+-   [Node.js](https://nodejs.org/) (CI uses version 26).
+-   [pnpm](https://pnpm.io/) 9. The project refuses `npm install`. The easiest way to get pnpm is `corepack enable`, which ships with Node.js, or `npm install -g pnpm@9`.
+-   [Git](https://git-scm.com/).
 
-### Installation Steps
+### Installation
 
-1. Clone this repository to your local machine.
-2. Navigate to the application's directory in your terminal.
-3. Run the command `npm install` to install all necessary dependencies.
+```bash
+git clone https://github.com/kaliacad/mostvisitedarticle.git   # or your fork
+cd mostvisitedarticle
+git checkout develop   # develop is the default branch; work from it, never from main
+pnpm install           # installs the dependencies and the Git hooks
+```
 
-## Technologies Used
+### Run the app
 
-- **React.js**: JavaScript framework used for developing the user interface.
-- **JavaScript**: Programming language used for developing the application.
-- **TypeScript**: Superset of JavaScript that adds static types, used for writing more robust code.
-- **Node.js**: JavaScript platform used to run server-side scripts.
-- **npm**: Node.js package manager used for installing project dependencies.
+```bash
+pnpm dev
+```
 
-## Execution Steps
+Then open [http://localhost:5173](http://localhost:5173) in your browser.
 
-1. Start the application using the command `npm start`.
-2. Open your web browser and go to the URL [http://localhost:3000](http://localhost:3000).
+### Scripts
+
+| Command         | What it does                                                     |
+| --------------- | ---------------------------------------------------------------- |
+| `pnpm dev`      | Starts the development server on http://localhost:5173.          |
+| `pnpm build`    | Builds the production app into `dist/`.                          |
+| `pnpm preview`  | Serves the production build locally (run `pnpm build` first).    |
+| `pnpm lint`     | Runs ESLint. It must pass with no warnings.                      |
+| `pnpm format`   | Formats the files in `src/` with Prettier.                       |
+| `pnpm test`     | Runs the unit and integration tests with Vitest.                 |
+| `pnpm test:e2e` | Runs the end-to-end tests with Playwright (see [Tests](#tests)). |
+
+CI runs `pnpm install --frozen-lockfile`, `pnpm lint` and `pnpm build` on every pull request, so run `pnpm lint` and `pnpm build` before you push.
+
+## Usage
+
+The navigation bar links to the three pages of the app. You can change the interface language from the language selector.
+
+### Home
+
+1. Choose a **Continent** and a **Country**. The app suggests your current country if your browser shares its location.
+2. Choose a **Date** (yesterday by default) and a **Platform** (All Access, Desktop, Mobile App or Mobile Web).
+3. Click **Submit**. The most viewed articles appear as cards, with their rank, views, editors, project and description.
+4. Search the results, switch between the card and list views, and move through the pages.
+5. Use **Export** to download the results as CSV or JSON, and **Permanent Link** to copy a link that opens the same results.
+
+### Top Africa
+
+Shows the most viewed articles for each African country on a given day, yesterday by default. Pick another date with the date picker. Countries are loaded a few at a time, and a progress line shows how many are done. If some countries can't be loaded, their names are listed.
+
+### Page Views
+
+1. Type an article title and pick it from the suggestions to add it to the list. Add as many articles as you want.
+2. In the options panel, set the **Project** (for example `en.wikipedia.org`), the granularity (Daily or Monthly), the **Platform** and the **Agent** (user, spider or bot).
+3. Choose a start and an end date. The graph shows the page views of each article.
+4. Click **Copy link** to share the graph with the same settings.
 
 ## Tests
 
@@ -55,25 +93,36 @@ Smoke tests open the home page, Top Africa and Page Views in a real browser with
 
 Useful options:
 
-- `pnpm test:e2e --ui` opens Playwright's UI to watch and debug the tests.
-- `pnpm test:e2e --headed` shows the browser while the tests run.
-- `pnpm exec playwright show-report` opens the report of the last run.
+-   `pnpm test:e2e --ui` opens Playwright's UI to watch and debug the tests.
+-   `pnpm test:e2e --headed` shows the browser while the tests run.
+-   `pnpm exec playwright show-report` opens the report of the last run.
 
-## Usage
+## Technologies Used
 
-1. On the homepage, select the country for which you want to analyze the data.
-2. Click the "Analyze" button to start the analysis process.
-3. Once the analysis is complete, the results will be displayed on the page, indicating the most searched articles in the selected country.
+-   **React 18** with **React Router** for the user interface.
+-   **Vite** to run and build the app.
+-   **Tailwind CSS** for styling.
+-   **i18next** for translations.
+-   **Chart.js** for the page views graph.
+-   **Wikimedia REST and Action APIs** for the data.
+-   **pnpm** to manage dependencies.
 
 ## Contribution
 
-Contributions are welcome! If you wish to contribute to the improvement of this application, please follow these steps:
+Contributions are welcome! The full workflow is in [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 
-1. Fork this repository.
-2. Create a new branch for your changes (`git checkout -b feature-improvement`).
-3. Make your changes and commit them (`git commit -am 'Add a new feature'`).
-4. Push your changes to your branch (`git push origin feature-improvement`).
-5. Create a new Pull Request and describe your changes.
+1. Fork this repository and create a branch from `develop` (`git checkout -b fix/short-description develop`).
+2. Make your changes and check that `pnpm lint` and `pnpm build` pass.
+3. Commit with a [Conventional Commits](https://www.conventionalcommits.org/) message. A Git hook rejects other messages. For example:
+
+    ```text
+    feat: add a country filter
+    fix: encode article titles in URLs
+    docs: update the setup steps in the README
+    ```
+
+4. Push your branch to your fork and open a pull request against **`develop`**.
+5. Link the Phabricator task you worked on (tasks are tagged [Etalemi-Mingi](https://phabricator.wikimedia.org/tag/etalemi-mingi/)) and fill in the pull request template.
 
 ## License
 
