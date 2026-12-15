@@ -51,6 +51,14 @@ Useful options:
 - `pnpm test:e2e --headed` shows the browser while the tests run.
 - `pnpm exec playwright show-report` opens the report of the last run.
 
+## Running Tests
+
+Unit tests use [Vitest](https://vitest.dev/) and live in `tests/unit/`, which mirrors the structure of `src/`. Run them with:
+
+```bash
+pnpm test
+```
+
 ## Usage
 
 1. On the homepage, select the country for which you want to analyze the data.
