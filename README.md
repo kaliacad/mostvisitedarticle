@@ -38,6 +38,14 @@ This web application was developed as part of an intensive workshop with Wikimed
 
 All tests live in `tests/`, one folder per kind: `tests/e2e/` runs with Playwright, `tests/unit/` and `tests/integration/` run with Vitest. Test files end in `.test.js`.
 
+### Unit Tests
+
+Unit tests use [Vitest](https://vitest.dev/) and live in `tests/unit/`, which mirrors the structure of `src/`. Run them with:
+
+```bash
+pnpm test
+```
+
 ### End-to-end Tests
 
 Smoke tests open the home page, Top Africa and Page Views in a real browser with [Playwright](https://playwright.dev/). The Wikimedia API responses are mocked with the small JSON files in `tests/e2e/fixtures`, so the tests are fast and need no network.
@@ -50,14 +58,6 @@ Useful options:
 - `pnpm test:e2e --ui` opens Playwright's UI to watch and debug the tests.
 - `pnpm test:e2e --headed` shows the browser while the tests run.
 - `pnpm exec playwright show-report` opens the report of the last run.
-
-## Running Tests
-
-Unit tests use [Vitest](https://vitest.dev/) and live in `tests/unit/`, which mirrors the structure of `src/`. Run them with:
-
-```bash
-pnpm test
-```
 
 ## Usage
 
