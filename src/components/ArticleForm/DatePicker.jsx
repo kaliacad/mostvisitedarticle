@@ -6,7 +6,7 @@ const DatePicker = ({ date, onChange, error, label, min, max }) => {
                 id='fullDate'
                 type='date'
                 name='date'
-                className='text-sm my-2 outline-none w-full border py-2 px-1 rounded'
+                className='text-sm my-2 outline-hidden w-full border py-2 px-1 rounded-sm'
                 value={date}
                 min={min}
                 max={max}

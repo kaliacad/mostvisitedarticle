@@ -186,7 +186,7 @@ function App() {
                                 <div className='relative inline-block text-left'>
                                     <button
                                         onClick={() => setDropdownOpen(!dropdownOpen)}
-                                        className='inline-flex justify-center ml-2 w-full rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500'
+                                        className='inline-flex justify-center ml-2 w-full rounded-md border border-gray-300 shadow-xs px-4 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500'
                                         id='options-menu'
                                     >
                                         {t('common.export')}
@@ -207,7 +207,7 @@ function App() {
                                     {dropdownOpen && (
                                         <div
                                             id='export-dropdown'
-                                            className='origin-top-left absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5'
+                                            className='origin-top-left absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black/5'
                                             style={{
                                                 zIndex: 1000,
                                                 marginTop: '0.5rem',

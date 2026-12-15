@@ -47,7 +47,7 @@ const OptionsForm = () => {
                     <option value='automated'>Bot</option>
                 </select>
             </div>
-            <button type='button' onClick={handleCopyUrl} className='bg-blue-500 text-white px-4 py-2 rounded w-full mt-2'>
+            <button type='button' onClick={handleCopyUrl} className='bg-blue-500 text-white px-4 py-2 rounded-sm w-full mt-2'>
                 {t('pageViews.copyLink')}
             </button>
         </div>

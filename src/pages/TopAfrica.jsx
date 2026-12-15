@@ -122,7 +122,7 @@ export default function Africa() {
                 <h1 className='mb-4 text-2xl font-bold text-center text-white'>Top Wikimedia Articles in Africa</h1>
 
                 <div className='flex flex-wrap items-center justify-center gap-5 my-3'>
-                    <button onClick={handleClicked} className='px-4 py-2 text-white bg-blue-500 rounded'>
+                    <button onClick={handleClicked} className='px-4 py-2 text-white bg-blue-500 rounded-sm'>
                         Articles List/Article Gallery
                     </button>
                     <DatePicker onChange={handleChange} date={`${date.year}-${date.month}-${date.day}`} max={latestDate} />

@@ -1,15 +1,10 @@
-import { defineConfig } from 'vite'; // Assurez-vous d'importer defineConfig
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import tailwindcss from 'tailwindcss'; // Importer tailwindcss si vous l'utilisez
+import tailwindcss from '@tailwindcss/vite';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [react()],
-    css: {
-        postcss: {
-            plugins: [tailwindcss()],
-        },
-    },
+    plugins: [react(), tailwindcss()],
     test: {
         include: ['test/{unit,integration}/**/*.test.{js,jsx}'],
     },

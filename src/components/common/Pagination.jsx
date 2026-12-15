@@ -37,8 +37,8 @@ const Pagination = ({ items, itemsPerPage, onPageChange, onCurrentChange, curren
     };
 
     const buttonClasses =
-        'bg-gray-300 text-gray-900 font-medium px-4 py-1.5 rounded ' +
-        'hover:bg-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-600 focus-visible:ring-offset-2 ' +
+        'bg-gray-300 text-gray-900 font-medium px-4 py-1.5 rounded-sm ' +
+        'hover:bg-gray-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-600 focus-visible:ring-offset-2 ' +
         'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-300';
 
     return (

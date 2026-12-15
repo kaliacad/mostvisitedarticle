@@ -147,7 +147,7 @@ export default function Pages() {
                     aria-controls={listboxId}
                     aria-activedescendant={showList && activeIndex >= 0 ? optionId(activeIndex) : undefined}
                 />
-                <button type='submit' className='bg-blue-500 text-white px-4 py-2 rounded'>
+                <button type='submit' className='bg-blue-500 text-white px-4 py-2 rounded-sm'>
                     <FontAwesomeIcon icon={faAdd} />
                 </button>
 
@@ -158,7 +158,7 @@ export default function Pages() {
                     hidden={!showList}
                     // Keep focus in the input when clicking an option (otherwise onBlur closes the list first)
                     onMouseDown={(e) => e.preventDefault()}
-                    className='absolute left-0 mt-12 w-[320px] bg-white border border-gray-200 rounded shadow max-h-56 overflow-auto z-50'
+                    className='absolute left-0 mt-12 w-[320px] bg-white border border-gray-200 rounded-sm shadow-sm max-h-56 overflow-auto z-50'
                 >
                     {isLoading && (
                         <li role='presentation' className='p-2 text-sm text-gray-500'>
