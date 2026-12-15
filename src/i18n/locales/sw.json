@@ -93,5 +93,14 @@
     "title": "404 - Ukurasa haukupatikana",
     "description": "Samahani, ukurasa unaoutafuta haupatikani.",
     "goHome": "Nenda kwenye ukurasa wa nyumbani"
+  },
+  "calendar": {
+    "today": "Leo, {{date}}",
+    "selected": "{{date}}, imechaguliwa",
+    "chooseMonth": "Chagua mwezi",
+    "chooseYear": "Chagua mwaka",
+    "nextMonth": "Nenda mwezi ujao",
+    "previousMonth": "Nenda mwezi uliopita",
+    "navigation": "Upau wa urambazaji"
   }
-} 
+}

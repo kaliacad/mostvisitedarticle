@@ -99,5 +99,14 @@
     "title": "404 - Page not found",
     "description": "Sorry, the page you are looking for does not exist.",
     "goHome": "Go to home"
+  },
+  "calendar": {
+    "today": "Today, {{date}}",
+    "selected": "{{date}}, selected",
+    "chooseMonth": "Choose the month",
+    "chooseYear": "Choose the year",
+    "nextMonth": "Go to the next month",
+    "previousMonth": "Go to the previous month",
+    "navigation": "Navigation bar"
   }
 }
