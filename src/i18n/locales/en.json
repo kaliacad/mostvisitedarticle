@@ -89,5 +89,10 @@
     "developedBy": "Developed by Kali Academy",
     "kaliAcademy": "Kali Academy",
     "backgroundCredit": "Background image by"
+  },
+  "notFound": {
+    "title": "404 - Page not found",
+    "description": "Sorry, the page you are looking for does not exist.",
+    "goHome": "Go to home"
   }
 } 

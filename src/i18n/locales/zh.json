@@ -87,5 +87,10 @@
     "developedBy": "由 Kali Academy 开发",
     "kaliAcademy": "Kali Academy",
     "backgroundCredit": "背景图片由"
+  },
+  "notFound": {
+    "title": "404 - 页面未找到",
+    "description": "抱歉，您查找的页面不存在。",
+    "goHome": "返回主页"
   }
 } 

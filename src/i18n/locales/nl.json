@@ -87,5 +87,10 @@
     "developedBy": "Ontwikkeld door Kali Academy",
     "kaliAcademy": "Kali Academy",
     "backgroundCredit": "Achtergrondafbeelding door"
+  },
+  "notFound": {
+    "title": "404 - Pagina niet gevonden",
+    "description": "Sorry, de pagina die je zoekt bestaat niet.",
+    "goHome": "Ga naar startpagina"
   }
 } 

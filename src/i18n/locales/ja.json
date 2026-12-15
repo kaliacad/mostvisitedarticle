@@ -87,5 +87,10 @@
     "developedBy": "Kali Academy 開発",
     "kaliAcademy": "Kali Academy",
     "backgroundCredit": "背景画像: "
+  },
+  "notFound": {
+    "title": "404 - ページが見つかりません",
+    "description": "申し訳ありませんが、お探しのページは存在しません。",
+    "goHome": "ホームへ戻る"
   }
 } 

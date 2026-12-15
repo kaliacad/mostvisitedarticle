@@ -87,5 +87,10 @@
     "developedBy": "تم التطوير بواسطة Kali Academy",
     "kaliAcademy": "Kali Academy",
     "backgroundCredit": "صورة الخلفية بواسطة"
+  },
+  "notFound": {
+    "title": "404 - الصفحة غير موجودة",
+    "description": "عذرًا، الصفحة التي تبحث عنها غير موجودة.",
+    "goHome": "الذهاب إلى الصفحة الرئيسية"
   }
 } 
