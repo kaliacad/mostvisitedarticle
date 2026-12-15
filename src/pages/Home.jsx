@@ -47,7 +47,7 @@ function App() {
             setLoading(true);
 
             try {
-                const response = await fetchArticles({ ...formData, t });
+                const response = await fetchArticles({ ...formData });
 
                 if (response && response.data && response.data.items && response.data.items.length > 0) {
                     const trueArticles = await getTrueArticles(
@@ -66,7 +66,19 @@ function App() {
                     setArticles([]);
                 }
             } catch (error) {
-                if (typeof error === 'string') {
+                const isNotFound = error.response?.status === 404;
+                if (isNotFound) {
+                    toast.info(t('common.noResultsForFilters'), {
+                        autoClose: 5000,
+                        position: 'bottom-center',
+                        hideProgressBar: true,
+                        closeOnClick: true,
+                        pauseOnHover: true,
+                        draggable: true,
+                        progress: undefined,
+                        theme: 'light',
+                    });
+                } else if (typeof error === 'string') {
                     toast.error(error, {
                         autoClose: 1000,
                         position: 'bottom-center',
@@ -86,8 +98,8 @@ function App() {
                         pauseOnHover: true,
                     });
                 } else {
-                    toast.error(error.response ? error.response.data : error.message, {
-                        autoClose: 1000,
+                    toast.error(t('common.somethingWentWrong'), {
+                        autoClose: 5000,
                         position: 'bottom-center',
                         hideProgressBar: true,
                         closeOnClick: true,
