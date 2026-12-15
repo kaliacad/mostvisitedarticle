@@ -9,7 +9,6 @@ import { Popover } from '../../shared/shadcn/popover/popover';
 import { PopoverContent } from '../../shared/shadcn/popover/popover-content';
 import { PopoverTrigger } from '../../shared/shadcn/popover/popover-trigger';
 
-// The calendar has no Swahili, so it falls back to English
 const calendarLocales = { ar, de, en: enUS, es, fr, hi, it, ja, nl, pt, ru, zh: zhCN };
 
 // Dates travel as YYYY-MM-DD strings and are read as local days, so no time zone shifts them
@@ -19,6 +18,12 @@ const toDate = (value) => {
     return new Date(year, month - 1, day);
 };
 const toValue = (date) => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+
+// The calendar's date library has no Swahili, but the browser does; it also starts Swahili weeks on Monday
+const swahiliNames = {
+    formatCaption: (month) => new Intl.DateTimeFormat('sw', { month: 'long', year: 'numeric' }).format(month),
+    formatWeekdayName: (weekday) => new Intl.DateTimeFormat('sw', { weekday: 'narrow' }).format(weekday),
+};
 
 // Wikimedia's pageview data starts in July 2015
 const FIRST_MONTH = new Date(2015, 6);
@@ -52,6 +57,12 @@ const DatePicker = ({ id, date, onChange, error, label, min, max }) => {
                         endMonth={last ?? new Date()}
                         disabled={disabled}
                         locale={calendarLocales[language] ?? enUS}
+                        formatters={{
+                            ...(language === 'sw' && swahiliNames),
+                            // shadcn's calendar names months in the browser's language, not the app's
+                            formatMonthDropdown: (month) => new Intl.DateTimeFormat(language, { month: 'short' }).format(month),
+                        }}
+                        weekStartsOn={language === 'sw' ? 1 : undefined}
                         dir={i18n.dir(language)}
                         onSelect={(day) => {
                             if (!day) return;

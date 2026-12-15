@@ -23,6 +23,16 @@ test('home page shows results for a country and date', async ({ page }) => {
     await expect(page.getByRole('button', { name: 'Date' })).toHaveText('Jun 1, 2025');
 });
 
+test('the calendar names months and weekdays in Swahili', async ({ page }) => {
+    await page.goto('/permanent/CD_all-access_2025-06-01_Africa?lng=sw');
+    await page.getByRole('button', { name: 'Tarehe' }).click();
+
+    const calendar = page.getByRole('dialog');
+    await expect(calendar.getByRole('status')).toHaveText('Juni 2025');
+    await expect(calendar.getByRole('option', { name: 'Mac' })).toBeAttached();
+    await expect(calendar.locator('.rdp-weekday')).toHaveText(['M', 'T', 'W', 'T', 'F', 'S', 'S']);
+});
+
 test('Top Africa shows results', async ({ page }) => {
     await page.goto('/top-africa');
 
