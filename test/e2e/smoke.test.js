@@ -20,7 +20,7 @@ test('home page shows results for a country and date', async ({ page }) => {
     }
     // Special pages are filtered out
     await expect(page.getByText('Spécial:Recherche')).toHaveCount(0);
-    await expect(page.locator('#fullDate')).toHaveValue('2025-06-01');
+    await expect(page.getByRole('button', { name: 'Date' })).toHaveText('Jun 1, 2025');
 });
 
 test('Top Africa shows results', async ({ page }) => {

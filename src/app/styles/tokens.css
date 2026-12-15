@@ -79,6 +79,9 @@
 }
 
 @theme {
+    /* Only these colours exist, so screens can't use Tailwind's palette */
+    --color-*: initial;
+
     /* Colour roles, light theme */
     --color-background: var(--white);
     --color-foreground: var(--neutral-900);

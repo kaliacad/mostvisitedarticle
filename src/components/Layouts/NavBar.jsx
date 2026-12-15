@@ -1,107 +1,114 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import '../../styles/NavBar.css';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBook, faBug, faCode, faComment, faCopyright, faUsers, faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
+import { BookOpen, Bug, ChevronDown, Code, Copyright, MenuIcon, MessageSquare, Users, X } from 'lucide-react';
 import LanguageSelector from '../common/LanguageSelector';
+import { cn } from '../../shared/shadcn/utils/cn';
+import { Button } from '../../shared/shadcn/button/button';
+import { DropdownMenu } from '../../shared/shadcn/dropdown-menu/dropdown-menu';
+import { DropdownMenuTrigger } from '../../shared/shadcn/dropdown-menu/dropdown-menu-trigger';
+import { DropdownMenuContent } from '../../shared/shadcn/dropdown-menu/dropdown-menu-content';
+import { DropdownMenuItem } from '../../shared/shadcn/dropdown-menu/dropdown-menu-item';
+
+const HELP_LINKS = [
+    { href: 'https://meta.wikimedia.org/wiki/Emi_Solution', icon: BookOpen, label: 'common.documentation' },
+    { href: 'https://github.com/kaliacad/mostvisitedarticle', icon: Code, label: 'common.viewSource' },
+    { href: 'https://github.com/kaliacad/mostvisitedarticle/issues', icon: Bug, label: 'common.reportIssue' },
+    { href: 'https://meta.wikimedia.org/w/index.php?title=Talk:Emi_Solution&action=edit&redlink=1', icon: MessageSquare, label: 'common.feedback' },
+    { href: 'https://github.com/kaliacad.org/', icon: Users, label: 'common.developedBy' },
+    { href: 'https://kaliacademy.org/', icon: Copyright, label: 'common.kaliAcademy' },
+];
+
+function HelpMenu() {
+    const { t } = useTranslation();
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant='secondary' size='sm'>
+                    {t('common.help')}
+                    <ChevronDown />
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='end' className='w-56'>
+                {HELP_LINKS.map(({ href, icon: Icon, label }) => (
+                    <DropdownMenuItem key={href} asChild>
+                        <a href={href} target='_blank' rel='noreferrer'>
+                            <Icon />
+                            {t(label)}
+                        </a>
+                    </DropdownMenuItem>
+                ))}
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
+
+function NavLink({ href, active, children }) {
+    return (
+        <a
+            href={href}
+            aria-current={active ? 'page' : undefined}
+            className={cn(
+                'rounded-md px-3 py-2 text-sm font-medium hover:bg-primary-foreground/10',
+                active && 'underline decoration-2 underline-offset-8',
+            )}
+        >
+            {children}
+        </a>
+    );
+}
 
 const NavBar = () => {
-    const [helpMenuOpen, setHelpMenuOpen] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { t } = useTranslation();
-    const location = useLocation();
-    const pathname = location.pathname.replace(/^\//, '');
+    const pathname = useLocation().pathname.replace(/^\//, '');
 
-    useEffect(() => {
-        const closeMenus = (event) => {
-            if (!event.target.closest('.help-menu') && !event.target.closest('.help-icon')) {
-                setHelpMenuOpen(false);
-            }
-
-            if (!event.target.closest('.mobile-menu') && !event.target.closest('.mobile-toggle')) {
-                setMobileMenuOpen(false);
-            }
-        };
-
-        window.addEventListener('mousedown', closeMenus);
-        return () => window.removeEventListener('mousedown', closeMenus);
-    }, []);
+    const links = (
+        <>
+            <NavLink href='/page-views' active={pathname === 'page-views'}>
+                {t('nav.pageViews')}
+            </NavLink>
+            <NavLink href='/top-africa' active={pathname === 'top-africa'}>
+                {t('nav.topAfrica')}
+            </NavLink>
+        </>
+    );
 
     return (
-        <nav className='fixed top-0 left-0 right-0 shadow-md z-50 bg-blue-800'>
-            <div className='flex items-center justify-between h-16 px-4 md:px-6'>
-                {/* Logo */}
-                <a href='/' className='text-white text-xl font-bold'>
-                    Emi <span className='font-light hidden md:inline'>{t('nav.subtitle')}</span>
+        <header className='fixed inset-x-0 top-0 z-50 bg-primary text-primary-foreground shadow-md'>
+            <nav className='mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:px-6'>
+                <a href='/' className='text-xl font-semibold tracking-tighter'>
+                    Emi <span className='hidden font-normal md:inline'>{t('nav.subtitle')}</span>
                 </a>
 
-                {/* Desktop Menu */}
-                <div className='hidden md:flex items-center gap-4'>
-                    <a href='/page-views' className={`text-white ${pathname === 'page-views' ? 'underline' : ''}`}>
-                        {t('nav.pageViews')}
-                    </a>
-                    <a href='/top-africa' className={`text-white ${pathname === 'top-africa' ? 'underline' : ''}`}>
-                        {t('nav.topAfrica')}
-                    </a>
+                <div className='hidden items-center gap-2 md:flex'>
+                    {links}
                     <LanguageSelector />
-                    <button onClick={() => setHelpMenuOpen(!helpMenuOpen)} className='help-icon text-white'>
-                        {t('common.help')} ▼
-                    </button>
+                    <HelpMenu />
                 </div>
 
-                {/* Mobile Toggle */}
-                <button className='md:hidden text-white text-xl mobile-toggle' onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-                    <FontAwesomeIcon icon={mobileMenuOpen ? faXmark : faBars} />
-                </button>
-            </div>
+                <Button
+                    variant='ghost'
+                    size='icon'
+                    className='md:hidden'
+                    aria-label={t('nav.menu')}
+                    aria-expanded={mobileMenuOpen}
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                >
+                    {mobileMenuOpen ? <X /> : <MenuIcon />}
+                </Button>
+            </nav>
 
-            {/* Mobile Menu */}
             {mobileMenuOpen && (
-                <div className='mobile-menu md:hidden bg-blue-700 px-4 py-3 space-y-3 text-white'>
-                    <a href='/page-views' className={`block ${pathname === 'page-views' ? 'underline' : ''}`}>
-                        {t('nav.pageViews')}
-                    </a>
-                    <a href='/top-africa' className={`block ${pathname === 'top-africa' ? 'underline' : ''}`}>
-                        {t('nav.topAfrica')}
-                    </a>
-
-                    <LanguageSelector />
-
-                    <button onClick={() => setHelpMenuOpen(!helpMenuOpen)} className='block w-full text-left'>
-                        {t('common.help')} ▼
-                    </button>
+                <div className='flex flex-col items-start gap-2 border-t border-primary-foreground/20 px-4 py-3 md:hidden'>
+                    {links}
+                    <div className='flex gap-2'>
+                        <LanguageSelector />
+                        <HelpMenu />
+                    </div>
                 </div>
             )}
-
-            {/* Help Menu */}
-            {helpMenuOpen && (
-                <div className='help-menu absolute right-2 mt-2 rounded-xl bg-white shadow-2xl w-56'>
-                    <a href='https://meta.wikimedia.org/wiki/Emi_Solution' className='footer-link' target='_blank'>
-                        <FontAwesomeIcon icon={faBook} /> {t('common.documentation')}
-                    </a>
-                    <a href='https://github.com/kaliacad/mostvisitedarticle' className='footer-link' target='_blank'>
-                        <FontAwesomeIcon icon={faCode} /> {t('common.viewSource')}
-                    </a>
-                    <a href='https://github.com/kaliacad/mostvisitedarticle/issues' className='footer-link' target='_blank'>
-                        <FontAwesomeIcon icon={faBug} /> {t('common.reportIssue')}
-                    </a>
-                    <a
-                        href='https://meta.wikimedia.org/w/index.php?title=Talk:Emi_Solution&action=edit&redlink=1'
-                        className='footer-link'
-                        target='_blank'
-                    >
-                        <FontAwesomeIcon icon={faComment} /> {t('common.feedback')}
-                    </a>
-                    <a href='https://github.com/kaliacad.org/' className='footer-link' target='_blank'>
-                        <FontAwesomeIcon icon={faUsers} /> {t('common.developedBy')}
-                    </a>
-                    <a href='https://kaliacademy.org/' className='footer-link' target='_blank'>
-                        <FontAwesomeIcon icon={faCopyright} /> {t('common.kaliAcademy')}
-                    </a>
-                </div>
-            )}
-        </nav>
+        </header>
     );
 };
 

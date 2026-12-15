@@ -3,7 +3,8 @@
     "home": "Home",
     "topAfrica": "Top Africa",
     "pageViews": "Page Views",
-    "subtitle": "- most visited articles by country"
+    "subtitle": "- most visited articles by country",
+    "menu": "Menu"
   },
   "home": {
     "title": "Most Visited Articles",
@@ -42,7 +43,11 @@
     "permanentLink": "Permanent Link",
     "linkCopied": "Link copied to clipboard!",
     "requestTimeout": "Request timed out. Please try again.",
-    "noResultsForFilters": "No results found for the selected filters."
+    "noResultsForFilters": "No results found for the selected filters.",
+    "add": "Add",
+    "remove": "Remove {{name}}",
+    "cardView": "Cards",
+    "listView": "List"
   },
   "article": {
     "description": "Description",
@@ -95,4 +100,4 @@
     "description": "Sorry, the page you are looking for does not exist.",
     "goHome": "Go to home"
   }
-} 
+}

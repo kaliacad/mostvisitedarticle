@@ -1,29 +1,17 @@
-import '../../styles/articleCardSkeletton.css';
+import { Card } from '../../shared/shadcn/card/card';
+import { Skeleton } from '../../shared/shadcn/skeleton/skeleton';
 
-// Documentatin d'utilisation de skeletton
-// Ce composant prend un props qui est le nombre de fois où nous souhaiter afficher le skeletton
-function afficheSkeletton(nombre) {
-    const skeletton = [];
-    for (let i = 0; i < nombre; i++) {
-        skeletton.push(
-            <div key={i} className='article-cardskeleton'>
-                <div className='article-imageskeleton skeleton'></div>
-                <div className='article-content-skeleton'>
-                    <div className='article-title-skeleton skeleton'></div>
-                    <div className='article-author skeleton'></div>
-                    <div className='article-date skeleton'></div>
-                </div>
-            </div>,
-        );
-    }
-    return skeletton;
-}
-
-const ArticleCardSkeletton = ({ nombre = 1 }) => {
+// Stands in for an article card while the articles load
+const ArticleCardSkeletton = () => {
     return (
-        <div>
-            <div className='articles-gallery'>{afficheSkeletton(nombre)}</div>
-        </div>
+        <Card className='gap-0 overflow-hidden py-0'>
+            <Skeleton className='h-48 rounded-none' />
+            <div className='flex flex-col gap-3 p-4'>
+                <Skeleton className='h-5 w-3/4' />
+                <Skeleton className='h-4 w-full' />
+                <Skeleton className='h-4 w-1/2' />
+            </div>
+        </Card>
     );
 };
 export default ArticleCardSkeletton;
