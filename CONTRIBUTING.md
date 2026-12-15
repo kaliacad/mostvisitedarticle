@@ -2,6 +2,10 @@
 
 Thanks for helping improve Most visited articles! This guide covers the workflow. See the [README](README.md) for what the project does and for setup details.
 
+## Before you write code
+
+Read [docs/architecture.md](docs/architecture.md) and [AGENTS.md](AGENTS.md).
+
 ## 1. Fork, clone and branch from `develop`
 
 `develop` is the default branch, so work from it, never from `main`.
