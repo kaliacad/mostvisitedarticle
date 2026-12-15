@@ -1,0 +1,44 @@
+[
+  {
+    "type": "dependency",
+    "from": "src/main.jsx",
+    "to": "src/routers/index.jsx",
+    "unresolvedTo": "./routers",
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "no-index-files"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/pages/TopAfrica.jsx",
+    "to": "src/api/index.js",
+    "unresolvedTo": "../api",
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "no-index-files"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "src/routers/index.jsx",
+    "to": "src/components/Layouts/index.jsx",
+    "unresolvedTo": "../components/Layouts",
+    "dependencyTypes": [
+      "local",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "no-index-files"
+    }
+  }
+]

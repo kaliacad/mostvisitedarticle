@@ -67,6 +67,6 @@ Most code still sits in `components/`, `pages/`, `helpers/`, `api/` and `hooks/`
 | Text       | i18next                                                                       |
 | Charts     | Chart.js                                                                      |
 | Tests      | Vitest, and Playwright for whole pages                                        |
-| Checks     | ESLint, Prettier                                                              |
+| Checks     | ESLint, Prettier, and dependency-cruiser for the import rules                 |
 | Packages   | pnpm                                                                          |
 | Hosting    | Netlify                                                                       |

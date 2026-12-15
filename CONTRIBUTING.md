@@ -25,10 +25,11 @@ The repo uses [pnpm](https://pnpm.io/), and `npm install` is refused.
 pnpm install   # also installs the Git hooks
 pnpm dev       # http://localhost:5173
 pnpm lint      # must pass with no warnings
+pnpm check:boundaries   # the import rules in AGENTS.md
 pnpm build     # must succeed
 ```
 
-CI runs `pnpm lint` and `pnpm build` on every pull request.
+CI runs `pnpm lint`, `pnpm check:boundaries` and `pnpm build` on every pull request.
 
 ## 3. Commit (Git hooks)
 
