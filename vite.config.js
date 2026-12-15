@@ -11,6 +11,6 @@ export default defineConfig({
         },
     },
     test: {
-        include: ['tests/{unit,integration}/**/*.test.{js,jsx}'],
+        include: ['test/{unit,integration}/**/*.test.{js,jsx}'],
     },
 });

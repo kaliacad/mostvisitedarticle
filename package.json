@@ -57,7 +57,7 @@
             "eslint --quiet --fix",
             "prettier --write"
         ],
-        "tests/**/*.{js,jsx,ts,tsx}": [
+        "test/**/*.{js,jsx,ts,tsx}": [
             "eslint --quiet --fix",
             "prettier --write"
         ]

@@ -74,11 +74,11 @@ Shows the most viewed articles for each African country on a given day, yesterda
 
 ## Tests
 
-All tests live in `tests/`, one folder per kind: `tests/e2e/` runs with Playwright, `tests/unit/` and `tests/integration/` run with Vitest. Test files end in `.test.js`.
+All tests live in `test/`, one folder per kind: `test/e2e/` runs with Playwright, `test/unit/` and `test/integration/` run with Vitest. Test files end in `.test.js`.
 
 ### Unit Tests
 
-Unit tests use [Vitest](https://vitest.dev/) and live in `tests/unit/`, which mirrors the structure of `src/`. Run them with:
+Unit tests use [Vitest](https://vitest.dev/) and live in `test/unit/`, which mirrors the structure of `src/`. Run them with:
 
 ```bash
 pnpm test
@@ -86,10 +86,10 @@ pnpm test
 
 ### End-to-end Tests
 
-Smoke tests open the home page, Top Africa and Page Views in a real browser with [Playwright](https://playwright.dev/). The Wikimedia API responses are mocked with the small JSON files in `tests/e2e/fixtures`, so the tests are fast and need no network.
+Smoke tests open the home page, Top Africa and Page Views in a real browser with [Playwright](https://playwright.dev/). The Wikimedia API responses are mocked with the small JSON files in `test/e2e/fixtures`, so the tests are fast and need no network.
 
 1. Install the browser once: `pnpm exec playwright install chromium`.
-2. Run the tests: `pnpm test:e2e`. This builds the app, serves it on port 5179 and runs the tests in `tests/e2e/`.
+2. Run the tests: `pnpm test:e2e`. This builds the app, serves it on port 5179 and runs the tests in `test/e2e/`.
 
 Useful options:
 
