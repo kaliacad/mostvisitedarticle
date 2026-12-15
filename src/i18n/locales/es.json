@@ -88,5 +88,10 @@
     "developedBy": "Desarrollado por Kali Academy",
     "kaliAcademy": "Kali Academy",
     "backgroundCredit": "Imagen de fondo por"
+  },
+  "notFound": {
+    "title": "404 - Página no encontrada",
+    "description": "Lo siento, la página que buscas no existe.",
+    "goHome": "Ir al inicio"
   }
 } 

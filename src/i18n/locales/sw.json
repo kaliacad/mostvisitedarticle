@@ -88,5 +88,10 @@
     "developedBy": "Imetengenezwa na Kali Academy",
     "kaliAcademy": "Kali Academy",
     "backgroundCredit": "Picha ya msingi na"
+  },
+  "notFound": {
+    "title": "404 - Ukurasa haukupatikana",
+    "description": "Samahani, ukurasa unaoutafuta haupatikani.",
+    "goHome": "Nenda kwenye ukurasa wa nyumbani"
   }
 } 

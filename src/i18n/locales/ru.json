@@ -87,5 +87,10 @@
     "developedBy": "Разработано Kali Academy",
     "kaliAcademy": "Kali Academy",
     "backgroundCredit": "Фоновое изображение от"
+  },
+  "notFound": {
+    "title": "404 - Страница не найдена",
+    "description": "Извините, страница, которую вы ищете, не существует.",
+    "goHome": "На главную"
   }
 } 
