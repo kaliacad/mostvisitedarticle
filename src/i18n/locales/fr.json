@@ -3,7 +3,8 @@
     "home": "Accueil",
     "topAfrica": "Top Afrique",
     "pageViews": "Vues de Pages",
-    "subtitle": "- articles les plus visités par pays"
+    "subtitle": "- articles les plus visités par pays",
+    "menu": "Menu"
   },
   "home": {
     "title": "Articles les Plus Visités",
@@ -22,7 +23,8 @@
     "selectCountry": "Sélectionner le Pays",
     "selectArticle": "Sélectionner l'Article",
     "selectInterval": "Sélectionner l'Intervalle",
-    "viewGraph": "Voir le Graphique"
+    "viewGraph": "Voir le Graphique",
+    "copyLink": "Copier le lien"
   },
   "common": {
     "loading": "Chargement...",
@@ -41,7 +43,11 @@
     "permanentLink": "Lien permanent",
     "linkCopied": "Lien copié dans le presse-papiers !",
     "requestTimeout": "La requête a expiré. Veuillez réessayer.",
-    "noResultsForFilters": "Aucun résultat trouvé pour les filtres sélectionnés."
+    "noResultsForFilters": "Aucun résultat trouvé pour les filtres sélectionnés.",
+    "add": "Ajouter",
+    "remove": "Supprimer {{name}}",
+    "cardView": "Cartes",
+    "listView": "Liste"
   },
   "article": {
     "description": "Description",
