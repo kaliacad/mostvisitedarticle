@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { todayDay, todayMonth, todayYear } from '../helpers/dateNowSpliter';
 
 const PLATFORMS = ['all-access', 'desktop', 'mobile-web', 'mobile-app'];
-const AGENTS = ['all-agent', 'user', 'spider', 'automated'];
+const AGENTS = ['all-agents', 'user', 'spider', 'automated'];
 const DATE_TYPES = ['Daily', 'Monthly'];
 
 const DEFAULTS = {
