@@ -3,10 +3,36 @@ import { useTranslation } from 'react-i18next';
 import { Line } from 'react-chartjs-2';
 import { Chart, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
 import PageViewsContext from './Context';
-import Loading from '../common/loading';
 import fetchPageViewsCount from '../../api/fetchPageViewsCount';
+import { Card } from '../../shared/shadcn/card/card';
+import { CardHeader } from '../../shared/shadcn/card/card-header';
+import { CardTitle } from '../../shared/shadcn/card/card-title';
+import { CardContent } from '../../shared/shadcn/card/card-content';
+import { Spinner } from '../../shared/shadcn/spinner/spinner';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
+
+// The canvas can't read CSS variables, so resolve a token to the colour it currently stands for
+const tokenColor = (token) => {
+    const probe = document.createElement('span');
+    probe.style.color = `var(${token})`;
+    document.body.appendChild(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+};
+
+// Redraws the graph when the system switches between light and dark
+const useColorScheme = () => {
+    const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+    useEffect(() => {
+        const query = window.matchMedia('(prefers-color-scheme: dark)');
+        const update = () => setDark(query.matches);
+        query.addEventListener('change', update);
+        return () => query.removeEventListener('change', update);
+    }, []);
+    return dark ? 'dark' : 'light';
+};
 
 export default function ArticleViewsGraph() {
     const { pages, dateType, project, platform, agent, dates } = useContext(PageViewsContext);
@@ -14,6 +40,8 @@ export default function ArticleViewsGraph() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const { t, ready } = useTranslation('common', { useSuspense: false });
+    // Read only so the axis colours below are recomputed when the theme changes
+    useColorScheme();
 
     const fetchData = useCallback(async () => {
         if (!ready || pages.length === 0 || !dates.start || !dates.end) {
@@ -64,7 +92,8 @@ export default function ArticleViewsGraph() {
                 { bg: 'rgba(0, 114, 178, 0.6)', border: 'rgba(0, 114, 178, 1)' },
                 { bg: 'rgba(213, 94, 0, 0.6)', border: 'rgba(213, 94, 0, 1)' },
                 { bg: 'rgba(204, 121, 167, 0.6)', border: 'rgba(204, 121, 167, 1)' },
-                { bg: 'rgba(0, 0, 0, 0.6)', border: 'rgba(0, 0, 0, 1)' },
+                // Grey rather than black, so the line shows on a dark card too
+                { bg: 'rgba(136, 136, 136, 0.6)', border: 'rgba(136, 136, 136, 1)' },
             ];
             const datasets = results.map((data, index) => {
                 const color = graphColors[index % graphColors.length];
@@ -97,50 +126,57 @@ export default function ArticleViewsGraph() {
     }, [fetchData]);
 
     if (!ready) {
-        return <Loading />;
+        return <Spinner />;
     }
 
+    const textColor = tokenColor('--color-muted-foreground');
+    const gridColor = tokenColor('--color-border');
+
     return (
-        <div className='graph w-full flex flex-col items-center p-4 bg-white border border-gray-300 rounded-md'>
-            <h2 className='font-bold text-black text-xl self-start'>{t('pageViews.title', 'Page Views')}</h2>
-            {error ? (
-                <div className='text-red-500 text-center py-4'>{error}</div>
-            ) : loading ? (
-                <Loading />
-            ) : viewData.labels && viewData.labels.length > 0 ? (
-                <Line
-                    data={viewData}
-                    options={{
-                        responsive: true,
-                        maintainAspectRatio: true,
-                        plugins: {
-                            legend: {
-                                position: 'right',
-                                labels: {
-                                    usePointStyle: true,
-                                    pointStyle: 'circle',
-                                    color: '#374151',
+        <Card className='graph'>
+            <CardHeader>
+                <CardTitle>{t('pageViews.title', 'Page Views')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                {error ? (
+                    <p className='py-4 text-center text-destructive'>{error}</p>
+                ) : loading ? (
+                    <div className='flex justify-center py-8'>
+                        <Spinner className='size-6' />
+                    </div>
+                ) : viewData.labels && viewData.labels.length > 0 ? (
+                    <Line
+                        data={viewData}
+                        options={{
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                legend: {
+                                    position: 'right',
+                                    labels: {
+                                        usePointStyle: true,
+                                        pointStyle: 'circle',
+                                        color: textColor,
+                                    },
                                 },
                             },
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                ticks: {
-                                    color: '#374151',
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: { color: textColor },
+                                    grid: { color: gridColor },
+                                },
+                                x: {
+                                    ticks: { color: textColor },
+                                    grid: { color: gridColor },
                                 },
                             },
-                            x: {
-                                ticks: {
-                                    color: '#374151',
-                                },
-                            },
-                        },
-                    }}
-                />
-            ) : (
-                <div className='text-gray-500 text-center py-4'>{t('common.noData', 'No data available')}</div>
-            )}
-        </div>
+                        }}
+                    />
+                ) : (
+                    <p className='py-4 text-center text-muted-foreground'>{t('common.noData', 'No data available')}</p>
+                )}
+            </CardContent>
+        </Card>
     );
 }

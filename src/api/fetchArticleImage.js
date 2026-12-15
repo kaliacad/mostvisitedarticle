@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const DEFAULT_IMAGE = '/article-placeholder.png';
+export const DEFAULT_IMAGE = '/article-placeholder.png';
 
 const fetchArticleImage = async (title, project) => {
     const params = {

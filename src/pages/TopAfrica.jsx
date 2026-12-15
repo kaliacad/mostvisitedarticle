@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchTopArticles } from '../api';
 import ArticleCard from '../components/ArticleView/ArticleCard';
-import Loading from '../components/common/loading';
 import countries from '../helpers/countriesIsoCodes';
 import ListArticlesResult from '../components/ArticleView/ArticleList';
 import DatePicker from '../components/ArticleForm/DatePicker';
@@ -11,6 +10,8 @@ import getTrueArticles from '../helpers/getTrueArticles';
 import Pagination from '../components/common/Pagination';
 import runWithLimit from '../helpers/runWithLimit';
 import getCountryName from '../helpers/getCountryName';
+import ViewToggle from '../components/common/ViewToggle';
+import { Spinner } from '../shared/shadcn/spinner/spinner';
 
 const africanCountries = countries.Africa;
 // Enough to load quickly without flooding slow connections or the API
@@ -46,7 +47,8 @@ export default function Africa() {
     const [resultsByCountry, setResultsByCountry] = useState({});
     const [failedCountries, setFailedCountries] = useState([]);
     const [countriesDone, setCountriesDone] = useState(0);
-    const [showCard, setShowCard] = useState(true);
+    const [view, setView] = useState('card');
+    const showCard = view === 'card';
     const loading = countriesDone < africanCountries.length;
 
     // Keep the countries in their usual order, whatever order they answer in
@@ -57,12 +59,7 @@ export default function Africa() {
     const [currentArticles, setCurrentArticles] = useState([]);
     const articlesPerPage = showCard ? 12 : 18;
 
-    const handleClicked = () => {
-        setShowCard(!showCard);
-    };
-
-    const handleChange = (e) => {
-        const value = e.target.value;
+    const handleChange = (value) => {
         // Ignore a cleared field or a typed date that has no data yet
         if (!value || value > latestDate) return;
         setDate(stringifyDate(value));
@@ -117,85 +114,78 @@ export default function Africa() {
     };
 
     return (
-        <main>
-            <div className='p-4 african'>
-                <h1 className='mb-4 text-2xl font-bold text-center text-white'>Top Wikimedia Articles in Africa</h1>
-
-                <div className='flex flex-wrap items-center justify-center gap-5 my-3'>
-                    <button onClick={handleClicked} className='px-4 py-2 text-white bg-blue-500 rounded'>
-                        Articles List/Article Gallery
-                    </button>
-                    <DatePicker onChange={handleChange} date={`${date.year}-${date.month}-${date.day}`} max={latestDate} />
-                    <h1 className='text-white'>Top Africa Article: {`${date.day}/${date.month}/${date.year}`}</h1>
+        <div className='flex flex-col gap-6'>
+            <div className='flex flex-wrap items-end justify-between gap-4'>
+                <div className='flex flex-col gap-1'>
+                    <h1 className='text-3xl font-medium tracking-tighter'>Top Wikimedia Articles in Africa</h1>
+                    <p className='text-muted-foreground'>Top Africa Article: {`${date.day}/${date.month}/${date.year}`}</p>
                 </div>
-
-                {loading && (
-                    <p role='status' data-loading-progress className='text-center text-white'>
-                        {t('topAfrica.progress', { done: countriesDone, total: africanCountries.length })}
-                    </p>
-                )}
-                {!loading && failedCountries.length > 0 && (
-                    <p role='alert' data-load-status className='text-center text-yellow-200'>
-                        {t('topAfrica.failedCountries', { countries: failedCountryNames })}
-                    </p>
-                )}
-
-                {/* Placeholders until the first country's articles arrive */}
-                {loading && data.length === 0 && !showCard && (
-                    <div className='flex flex-wrap items-center justify-center pt-[2rem] max-md:flex-col'>
-                        <Loading />
-                    </div>
-                )}
-
-                {loading && data.length === 0 && showCard && (
-                    <div>
-                        <ul className='flex flex-wrap items-center justify-center pt-[2rem] max-md:flex-col'>
-                            {[1, 2, 3].map((e, i) => (
-                                <div className='w-1/3 p-8  max-md:w-[90vw]' key={i}>
-                                    <ArticleCardSkeletton element={e} />
-                                </div>
-                            ))}
-                        </ul>
-                    </div>
-                )}
-
-                {data.length > 0 &&
-                    (showCard ? (
-                        <div className='flex flex-wrap justify-center gap-4 my-9'>
-                            {currentArticles.map((article) => (
-                                <ArticleCard
-                                    key={`${article.countryCode}-${article.title}`}
-                                    article={article.title}
-                                    rank={article.rank}
-                                    views_ceil={article.views}
-                                    countryCode={article.countryCode}
-                                    project={article.project}
-                                />
-                            ))}
-                        </div>
-                    ) : (
-                        <div className='flex flex-col items-center justify-center'>
-                            <ListArticlesResult articlesData={currentArticles} />
-                        </div>
-                    ))}
-                {!loading && data.length === 0 && (
-                    <div className='flex justify-center w-full mb-3 text-white'>
-                        <p>No Article Post</p>
-                    </div>
-                )}
-
-                <div className='flex items-center justify-center gap-4 my-5 mb-12'>
-                    <Pagination
-                        items={data}
-                        itemsPerPage={articlesPerPage}
-                        onPageChange={handlePageChange}
-                        onCurrentChange={setCurrentPage}
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        resetOnItemsChange={false}
+                <div className='flex flex-wrap items-end gap-2'>
+                    <DatePicker
+                        id='date'
+                        label={t('form.date')}
+                        onChange={handleChange}
+                        date={`${date.year}-${date.month}-${date.day}`}
+                        max={latestDate}
                     />
+                    <ViewToggle view={view} onChange={setView} />
                 </div>
             </div>
-        </main>
+
+            {loading && (
+                <p role='status' data-loading-progress className='text-sm text-muted-foreground'>
+                    {t('topAfrica.progress', { done: countriesDone, total: africanCountries.length })}
+                </p>
+            )}
+            {!loading && failedCountries.length > 0 && (
+                <p role='alert' data-load-status className='rounded-md bg-warning-soft px-3 py-2 text-sm text-warning'>
+                    {t('topAfrica.failedCountries', { countries: failedCountryNames })}
+                </p>
+            )}
+
+            {/* Placeholders until the first country's articles arrive */}
+            {loading && data.length === 0 && !showCard && (
+                <div className='flex justify-center py-8'>
+                    <Spinner className='size-6' />
+                </div>
+            )}
+
+            {loading && data.length === 0 && showCard && (
+                <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+                    {[1, 2, 3].map((e) => (
+                        <ArticleCardSkeletton key={e} />
+                    ))}
+                </div>
+            )}
+
+            {data.length > 0 &&
+                (showCard ? (
+                    <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+                        {currentArticles.map((article) => (
+                            <ArticleCard
+                                key={`${article.countryCode}-${article.title}`}
+                                article={article.title}
+                                rank={article.rank}
+                                views_ceil={article.views}
+                                countryCode={article.countryCode}
+                                project={article.project}
+                            />
+                        ))}
+                    </div>
+                ) : (
+                    <ListArticlesResult articlesData={currentArticles} />
+                ))}
+            {!loading && data.length === 0 && <p className='text-center text-muted-foreground'>No Article Post</p>}
+
+            <Pagination
+                items={data}
+                itemsPerPage={articlesPerPage}
+                onPageChange={handlePageChange}
+                onCurrentChange={setCurrentPage}
+                currentPage={currentPage}
+                totalPages={totalPages}
+                resetOnItemsChange={false}
+            />
+        </div>
     );
 }

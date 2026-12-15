@@ -1,8 +1,10 @@
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Search } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Input } from '../../shared/shadcn/input/input';
 
 const SearchBar = ({ articles, setFilteredArticles }) => {
+    const { t } = useTranslation();
     const [searchTerm, setSearchTerm] = useState('');
     const handleSearch = (event) => {
         const value = event.target.value;
@@ -16,14 +18,15 @@ const SearchBar = ({ articles, setFilteredArticles }) => {
         }
     };
     return (
-        <div className='flex items-center gap-[10px] py-2 px-5 border border-solid border-gray-300 rounded-full'>
-            <FontAwesomeIcon icon={faMagnifyingGlass} className='text-gray-300 hover:cursor-pointer' />
-            <input
-                className='outline-none bg-transparent text-gray-300'
-                type='text'
+        <div className='relative w-full sm:w-72'>
+            <Search className='pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground' />
+            <Input
+                type='search'
+                className='ps-8'
                 value={searchTerm}
                 onChange={handleSearch}
-                placeholder='Rechercher des articles...'
+                placeholder={t('home.searchPlaceholder')}
+                aria-label={t('home.searchPlaceholder')}
             />
         </div>
     );

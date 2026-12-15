@@ -1,13 +1,20 @@
-import './articleview.css';
 import getPageURL from '../../helpers/getPageUrl';
 // import fetchImageFromArticle from '../../api/fetchImageFromArticle';
-import fetchArticleImage from '../../api/fetchArticleImage';
+import fetchArticleImage, { DEFAULT_IMAGE } from '../../api/fetchArticleImage';
+import { FileText } from 'lucide-react';
 import fetchArticleEditor from '../../api/fetchArticleEditor';
 import pageNameDecoder from '../../helpers/pageNameDecoder';
 import { useEffect, useRef, useState } from 'react';
 import fetchArticleDescription from '../../api/fetchArticleDescription';
 import { useTranslation } from 'react-i18next';
 import getCountryName from '../../helpers/getCountryName';
+import { Button } from '../../shared/shadcn/button/button';
+import { Card } from '../../shared/shadcn/card/card';
+import { CardHeader } from '../../shared/shadcn/card/card-header';
+import { CardTitle } from '../../shared/shadcn/card/card-title';
+import { CardDescription } from '../../shared/shadcn/card/card-description';
+import { CardContent } from '../../shared/shadcn/card/card-content';
+import { CardFooter } from '../../shared/shadcn/card/card-footer';
 
 const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode, language }) => {
     const [url, setUrl] = useState(null);
@@ -79,54 +86,53 @@ const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode,
         fetchImages();
         fetchDescript();
     }, [article, project]);
-    return (
-        <div
-            ref={cardRef}
-            className='article-card flex flex-col bg-[#ffff] hover:shadow-[0px_0px_15px_0px_#718096b8] shadow-[0px_0px_7px_0px_#a9a9a9] duration-500 rounded-md w-full overflow-hidden max-w-[400px]'
-        >
-            <div className='card-image-container'>
-                <img src={url ? url : '/article-placeholder.png'} alt={article} className='article-image bg-gray-200 !object-cover' />
-            </div>
+    const details = [
+        [t('article.country'), displayCountry || t('article.notAvailable')],
+        [t('article.project'), project],
+        [t('article.rank'), rank],
+        [t('article.views'), new Intl.NumberFormat(displayLanguage).format(views_ceil)],
+        [t('article.editors'), formatEditors()],
+    ];
 
-            <div className='article-content'>
-                <h3 className='article-title'>
-                    <a href={getPageURL(article, project)} target='_blank'>
+    return (
+        <Card ref={cardRef} className='article-card gap-0 overflow-hidden py-0 transition-shadow hover:shadow-md'>
+            {url && url !== DEFAULT_IMAGE ? (
+                <img src={url} alt={article} className='h-48 w-full bg-muted object-cover' />
+            ) : (
+                // The placeholder logo is black, so an icon in the theme's colours stands in for it
+                <div className='flex h-48 items-center justify-center bg-muted'>
+                    <FileText className='size-12 text-muted-foreground' aria-hidden='true' />
+                </div>
+            )}
+
+            <CardHeader className='gap-1 px-4 pt-4'>
+                <CardTitle className='article-title text-lg leading-snug font-medium tracking-tighter'>
+                    <a href={getPageURL(article, project)} target='_blank' rel='noreferrer' className='hover:underline'>
                         {pageNameDecoder(article)}
                     </a>
-                </h3>
-                <div className='article-description flex flex-col gap-2'>
-                    <p>
-                        <span>{t('article.description')}: </span>
-                        {description ? description : t('article.noDescription')}
-                        <span></span>
-                    </p>
-                    <p>
-                        <span>{t('article.country')}:</span> <span>{displayCountry ? displayCountry : t('article.notAvailable')}</span>
-                    </p>
-                    <p>
-                        <span>{t('article.project')}: </span> <span>{project}</span>
-                    </p>
-                    <p>
-                        <span>{t('article.rank')}: </span> <span>{rank}</span>
-                    </p>
-                    <p>
-                        <span>{t('article.views')}: </span> <span>{views_ceil}</span>
-                    </p>
-                    <p>
-                        <span>{t('article.editors')}: </span> <span>{formatEditors()}</span>
-                    </p>
-                </div>
+                </CardTitle>
+                <CardDescription>{description ? description : t('article.noDescription')}</CardDescription>
+            </CardHeader>
 
-                <a
-                    href={getPageURL(article, project)} // URL du lien
-                    target='_blank' // Ouvrir dans un nouvel onglet
-                    rel='noopener noreferrer' // Sécurité
-                    className='article-link' // Classe CSS
-                >
-                    Lire l&apos;article
-                </a>
-            </div>
-        </div>
+            <CardContent className='flex-1 px-4 pt-4'>
+                <dl className='grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm'>
+                    {details.map(([term, value]) => (
+                        <div key={term} className='contents'>
+                            <dt className='text-muted-foreground'>{term}</dt>
+                            <dd>{value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </CardContent>
+
+            <CardFooter className='p-4'>
+                <Button asChild size='sm'>
+                    <a href={getPageURL(article, project)} target='_blank' rel='noopener noreferrer'>
+                        {t('article.readArticle')}
+                    </a>
+                </Button>
+            </CardFooter>
+        </Card>
     );
 };
 

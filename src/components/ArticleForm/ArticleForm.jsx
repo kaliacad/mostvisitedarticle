@@ -3,6 +3,14 @@ import CountryPickList from './CountryPicker';
 import fetchLocation from '../../api/fetchLocation';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import DatePicker from './DatePicker';
+import { Button } from '../../shared/shadcn/button/button';
+import { Label } from '../../shared/shadcn/label/label';
+import { Select } from '../../shared/shadcn/select/select';
+import { SelectTrigger } from '../../shared/shadcn/select/select-trigger';
+import { SelectValue } from '../../shared/shadcn/select/select-value';
+import { SelectContent } from '../../shared/shadcn/select/select-content';
+import { SelectItem } from '../../shared/shadcn/select/select-item';
 
 const ArticleForm = ({ onSubmit, loading, initialValues }) => {
     const [formErrors, setFormErrors] = useState({});
@@ -104,10 +112,7 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [form.country, form.date, form.access, continent]);
 
-    const handleChange = (event) => {
-        const { name, value } = event.target;
-        setForm({ ...form, [name]: value });
-    };
+    const setField = (name, value) => setForm({ ...form, [name]: value });
 
     const validateForm = useCallback(() => {
         const errors = {};
@@ -134,50 +139,46 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
     };
 
     return (
-        <form onSubmit={handleSubmit} className='w-full formBorder py-5 rounded-xl max-md:w-[95vw]'>
-            <div className='flex flex-col gap-[0.5rem] justify-between items-center w-full'>
-                <div className='text-start mb-2 py-5'>
-                    <p className='date text-[20px] max-md:text-xs text-center'>{t('form.fillForm')}</p>
-                </div>
+        <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
+            <p className='text-sm text-muted-foreground'>{t('form.fillForm')}</p>
 
-                <div className='inputs flex gap-[1rem] max-md:flex-col max-md:text-xs'>
-                    <CountryPickList
-                        country={country}
-                        onChangeCountry={(country) => {
-                            setForm({ ...form, country });
-                            setCountry(country);
-                        }}
-                        defaultCountry={initialValues?.country ?? 'CD'}
-                        continent={continent}
-                        onChangeContinent={(continent) => setContinent(continent)}
-                        defaultContinent='Africa'
-                    />
-                    <div className='select_container country_select'>
-                        <div>
-                            <label className='select_label'>{t('form.date')}</label>
-                            <input id='fullDate' type='date' name='date' className='select_options' value={form.date} onChange={handleChange} />
-                        </div>
-                    </div>
-
-                    <div className='select_container country_select'>
-                        <div>
-                            <label htmlFor='' className='select_label'>
-                                {t('form.platform')}
-                            </label>
-                            <select className='select_options' name='access' value={form.access} onChange={handleChange}>
-                                <option value='all-access'>{t('form.allAccess')}</option>
-                                <option value='desktop'>{t('form.desktop')}</option>
-                                <option value='mobile-app'>{t('form.mobileApp')}</option>
-                                <option value='mobile-web'>{t('form.mobileWeb')}</option>
-                            </select>
-                            {formErrors.access && <div className='error'>{formErrors.access}</div>}
-                        </div>
-                    </div>
+            <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+                <CountryPickList
+                    country={country}
+                    onChangeCountry={(country) => {
+                        setForm({ ...form, country });
+                        setCountry(country);
+                    }}
+                    defaultCountry={initialValues?.country ?? 'CD'}
+                    continent={continent}
+                    onChangeContinent={(continent) => setContinent(continent)}
+                    defaultContinent='Africa'
+                />
+                <DatePicker
+                    id='fullDate'
+                    label={t('form.date')}
+                    date={form.date}
+                    onChange={(date) => setField('date', date)}
+                    error={formErrors.date}
+                />
+                <div className='flex flex-col gap-2'>
+                    <Label htmlFor='platform'>{t('form.platform')}</Label>
+                    <Select value={form.access} onValueChange={(access) => setField('access', access)}>
+                        <SelectTrigger id='platform' className='w-full'>
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value='all-access'>{t('form.allAccess')}</SelectItem>
+                            <SelectItem value='desktop'>{t('form.desktop')}</SelectItem>
+                            <SelectItem value='mobile-app'>{t('form.mobileApp')}</SelectItem>
+                            <SelectItem value='mobile-web'>{t('form.mobileWeb')}</SelectItem>
+                        </SelectContent>
+                    </Select>
                 </div>
-                <button type='submit' className=' py-[0.7rem] my-5 bg-green-500 text-white px-6 text-[18px] font-600 w-56 max-md:text-xs'>
-                    {loading ? t('form.sending') : t('form.submit')}
-                </button>
             </div>
+            <Button type='submit' className='self-start' disabled={loading}>
+                {loading ? t('form.sending') : t('form.submit')}
+            </Button>
         </form>
     );
 };

@@ -1,15 +1,18 @@
+import 'react-toastify/dist/ReactToastify.css';
 import { useState, useEffect, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import NavBar from './NavBar';
 import { Footer } from './footer';
 import { toast, ToastContainer } from 'react-toastify';
+import { Spinner } from '../../shared/shadcn/spinner/spinner';
 
 // Shown while a lazily loaded page is downloading
 function PageLoading() {
     const { t } = useTranslation();
     return (
-        <div role='status' aria-live='polite' className='flex justify-center items-center min-h-[50vh] text-white text-lg'>
+        <div role='status' aria-live='polite' className='flex min-h-[50vh] items-center justify-center gap-2 text-muted-foreground'>
+            <Spinner aria-hidden='true' />
             {t('common.loading')}
         </div>
     );
@@ -53,19 +56,20 @@ export default function Layout() {
         fetchFeaturedImages();
     }, []);
     return (
-        <>
-            <main role='main' className=' relative'>
-                <NavBar />
-                <div className='main-content'>
+        <div className='relative isolate flex min-h-screen flex-col'>
+            {featuredImage && <img src={featuredImage} alt='' className='fixed inset-0 -z-20 size-full object-cover' />}
+            {/* Darkens the photo so the page panel stands out from it */}
+            <div className='fixed inset-0 -z-10 bg-black/60' />
+            <NavBar />
+            <main className='mx-auto w-full max-w-7xl flex-1 px-4 pt-22 pb-6 md:px-6'>
+                <div className='rounded-xl bg-background/95 p-4 shadow-lg backdrop-blur-sm md:p-8'>
                     <Suspense fallback={<PageLoading />}>
                         <Outlet />
                     </Suspense>
                 </div>
-                <Footer imageCredit={imageCredit} />
-                <div className='bg-black opacity-60 -z-10  absolute top-0 left-0 w-full h-full'></div>
-                <img src={featuredImage} alt='background image' className='absolute w-full h-full top-0 left-0 -z-20' />
             </main>
+            <Footer imageCredit={imageCredit} />
             <ToastContainer />
-        </>
+        </div>
     );
 }

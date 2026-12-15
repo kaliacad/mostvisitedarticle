@@ -1,0 +1,25 @@
+@layer base {
+    /* shadcn's base styles */
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    body {
+        letter-spacing: var(--tracking-tight);
+    }
+    /* Letter spacing breaks the joined letters of Arabic and Hindi, and Chinese and Japanese are set without it */
+    :lang(ar),
+    :lang(hi),
+    :lang(ja),
+    :lang(zh) {
+        letter-spacing: var(--tracking-normal);
+    }
+
+    :focus-visible {
+        outline: var(--focus-ring-width) solid var(--color-ring);
+        outline-offset: var(--focus-ring-offset);
+    }
+}

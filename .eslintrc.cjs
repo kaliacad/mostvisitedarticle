@@ -9,7 +9,7 @@ module.exports = {
   ],
   ignorePatterns: ['dist', '.eslintrc.cjs', 'test-results', 'playwright-report', 'blob-report'],
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
-  settings: { react: { version: '18.2' } },
+  settings: { react: { version: 'detect' } },
   plugins: ['react-refresh'],
   rules: {
     'react/jsx-no-target-blank': 'off',
@@ -25,7 +25,7 @@ module.exports = {
   overrides: [
     {
       // Playwright tests and config run in Node, not in the browser
-      files: ['tests/e2e/**/*.js', 'playwright.config.js'],
+      files: ['test/e2e/**/*.js', 'playwright.config.js'],
       env: { node: true },
     },
   ],

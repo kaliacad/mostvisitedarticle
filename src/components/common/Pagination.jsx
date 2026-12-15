@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from '../../shared/shadcn/button/button';
 
 /*
 This component needs some props as this one:
 <Pagination items={data} itemsPerPage={10} onPageChange={handlePageChange} />
-Where: 
+Where:
 - articles is the list of data to be displayed fetched
 - itemsPerPage an number of data per page to be determined
-- handlePageChange is a function to update the array of currentItems (items of the current page)  :    
+- handlePageChange is a function to update the array of currentItems (items of the current page)  :
 
 Testez la fonctionnalité avec la route "/exemple_pagination"
 */
@@ -36,23 +38,20 @@ const Pagination = ({ items, itemsPerPage, onPageChange, onCurrentChange, curren
         }
     };
 
-    const buttonClasses =
-        'bg-gray-300 text-gray-900 font-medium px-4 py-1.5 rounded ' +
-        'hover:bg-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-600 focus-visible:ring-offset-2 ' +
-        'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-300';
-
     return (
-        <div className='pagination flex items-center justify-center gap-4 my-4'>
-            <button onClick={handlePrevious} disabled={currentPage === 1} className={buttonClasses}>
+        <nav aria-label='Pagination' className='flex items-center justify-center gap-4'>
+            <Button variant='outline' size='sm' onClick={handlePrevious} disabled={currentPage === 1}>
+                <ChevronLeft className='rtl:rotate-180' />
                 Previous
-            </button>
-            <span className='mx-4 font-bold text-xl text-white'>
+            </Button>
+            <span className='text-sm text-muted-foreground'>
                 Page {currentPage} of {totalPages}
             </span>
-            <button onClick={handleNext} disabled={currentPage === totalPages} className={buttonClasses}>
+            <Button variant='outline' size='sm' onClick={handleNext} disabled={currentPage === totalPages}>
                 Next
-            </button>
-        </div>
+                <ChevronRight className='rtl:rotate-180' />
+            </Button>
+        </nav>
     );
 };
 

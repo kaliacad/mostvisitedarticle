@@ -13,18 +13,22 @@ const toInputDate = (date) => `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.sl
 export default function Interval() {
     const { dates, setDates } = useContext(PageViewsContext);
 
-    const handleChangeStart = (e) => {
-        setDates({ ...dates, start: stringifyDate(e.target.value) });
-    };
-
-    const handleChangeEnd = (e) => {
-        setDates({ ...dates, end: stringifyDate(e.target.value) });
-    };
-
     return (
-        <div>
-            <DatePicker onChange={handleChangeStart} label='Start' date={toInputDate(dates.start)} max={toInputDate(dates.end)} />
-            <DatePicker onChange={handleChangeEnd} label='End' date={toInputDate(dates.end)} min={toInputDate(dates.start)} />
-        </div>
+        <>
+            <DatePicker
+                id='start'
+                label='Start'
+                date={toInputDate(dates.start)}
+                max={toInputDate(dates.end)}
+                onChange={(value) => setDates({ ...dates, start: stringifyDate(value) })}
+            />
+            <DatePicker
+                id='end'
+                label='End'
+                date={toInputDate(dates.end)}
+                min={toInputDate(dates.start)}
+                onChange={(value) => setDates({ ...dates, end: stringifyDate(value) })}
+            />
+        </>
     );
 }

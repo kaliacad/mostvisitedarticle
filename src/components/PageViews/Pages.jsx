@@ -1,26 +1,27 @@
-import { useContext, useRef, useState, useEffect, useId } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Plus, X } from 'lucide-react';
 import PageViewsContext from './Context';
 import pageNameDecoder from '../../helpers/pageNameDecoder';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faAdd, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { Badge } from '../../shared/shadcn/badge/badge';
+import { Button } from '../../shared/shadcn/button/button';
+import { Command } from '../../shared/shadcn/command/command';
+import { CommandInput } from '../../shared/shadcn/command/command-input';
+import { CommandList } from '../../shared/shadcn/command/command-list';
+import { CommandItem } from '../../shared/shadcn/command/command-item';
+import { Spinner } from '../../shared/shadcn/spinner/spinner';
 
 export default function Pages() {
     const { pages, setPages, project } = useContext(PageViewsContext);
     const { t } = useTranslation();
-    const inputRef = useRef(null);
     const [query, setQuery] = useState('');
     const [suggestions, setSuggestions] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
-    const [activeIndex, setActiveIndex] = useState(-1);
-    const listboxId = useId();
-    const optionId = (i) => `${listboxId}-option-${i}`;
     const showList = isOpen && (suggestions.length > 0 || isLoading);
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        const value = query.trim();
+    const addPage = (title) => {
+        const value = title.trim();
         if (!value) return;
         if (!pages.includes(value)) setPages([...pages, value]);
         setQuery('');
@@ -34,7 +35,6 @@ export default function Pages() {
     }
 
     // Debounced fetch for Wikipedia OpenSearch
-    // Replace the useEffect hook with this version that includes 'project' in the dependency array
     useEffect(() => {
         if (!query) {
             setSuggestions([]);
@@ -55,16 +55,9 @@ export default function Pages() {
                     // data[1] = titles, data[3] = urls
                     const titles = data[1] || [];
                     const urls = data[3] || [];
-                    const merged = titles.map((title, i) => ({ title, url: urls[i] || '' }));
-                    setSuggestions(merged);
-                    // Highlight the first suggestion so Enter picks it right away
-                    setActiveIndex(merged.length > 0 ? 0 : -1);
+                    setSuggestions(titles.map((title, i) => ({ title, url: urls[i] || '' })));
                 })
-                .catch((err) => {
-                    if (err.name !== 'AbortError') {
-                        // You might want to handle the error here
-                    }
-                })
+                .catch(() => {})
                 .finally(() => setIsLoading(false));
         }, 300);
 
@@ -74,126 +67,80 @@ export default function Pages() {
         };
     }, [query, project]);
 
-    const handleSelectSuggestion = (title) => {
-        if (!pages.includes(title)) setPages([...pages, title]);
-        setQuery('');
-        setSuggestions([]);
-        setActiveIndex(-1);
-        inputRef.current?.focus();
-    };
-
-    // Keep the highlighted option visible when the list scrolls
-    useEffect(() => {
-        if (activeIndex < 0) return;
-        document.getElementById(optionId(activeIndex))?.scrollIntoView({ block: 'nearest' });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [activeIndex]);
-
-    // Keyboard support (ARIA combobox pattern)
-    const handleKeyDown = (e) => {
-        const count = suggestions.length;
-        switch (e.key) {
-            case 'ArrowDown':
-                if (count === 0) return;
-                e.preventDefault();
-                setIsOpen(true);
-                setActiveIndex((i) => (i + 1) % count);
-                break;
-            case 'ArrowUp':
-                if (count === 0) return;
-                e.preventDefault();
-                setIsOpen(true);
-                setActiveIndex((i) => (i <= 0 ? count - 1 : i - 1));
-                break;
-            case 'Enter':
-                if (showList && activeIndex >= 0 && activeIndex < count) {
-                    e.preventDefault();
-                    handleSelectSuggestion(suggestions[activeIndex].title);
-                }
-                break;
-            case 'Escape':
-                if (showList) {
-                    e.preventDefault();
-                    setIsOpen(false);
-                    setActiveIndex(-1);
-                }
-                break;
-            default:
-                break;
-        }
-    };
-
     return (
-        <div className='flex my-3 gap-4 flex-wrap'>
-            <form onSubmit={handleSubmit} method='POST' className='flex gap-3 flex-wrap relative w-full max-w-lg'>
-                <input
-                    type='text'
-                    className='page-input w-[320px]'
-                    name='page'
-                    ref={inputRef}
-                    value={query}
-                    onChange={(e) => {
-                        setQuery(e.target.value);
-                        setIsOpen(true);
-                        setActiveIndex(-1);
+        <div className='flex flex-col gap-3'>
+            <div className='flex gap-2'>
+                {/* The suggestions come from the API already matched, so Command must not filter them again */}
+                <Command
+                    shouldFilter={false}
+                    className='relative max-w-md overflow-visible rounded-md border border-input bg-transparent shadow-xs **:data-[slot=command-input-wrapper]:border-0'
+                    onKeyDown={(e) => {
+                        // Enter with no suggestion adds what was typed; Command would otherwise swallow it
+                        if (e.key === 'Enter' && !showList) {
+                            e.preventDefault();
+                            addPage(query);
+                        }
+                        if (e.key === 'Escape') setIsOpen(false);
                     }}
-                    onKeyDown={handleKeyDown}
-                    onBlur={() => setIsOpen(false)}
-                    placeholder={t('pageViews.selectArticle')}
-                    autoComplete='off'
-                    role='combobox'
-                    aria-autocomplete='list'
-                    aria-expanded={showList}
-                    aria-controls={listboxId}
-                    aria-activedescendant={showList && activeIndex >= 0 ? optionId(activeIndex) : undefined}
-                />
-                <button type='submit' className='bg-blue-500 text-white px-4 py-2 rounded'>
-                    <FontAwesomeIcon icon={faAdd} />
-                </button>
-
-                <ul
-                    id={listboxId}
-                    role='listbox'
-                    aria-busy={isLoading}
-                    hidden={!showList}
-                    // Keep focus in the input when clicking an option (otherwise onBlur closes the list first)
-                    onMouseDown={(e) => e.preventDefault()}
-                    className='absolute left-0 mt-12 w-[320px] bg-white border border-gray-200 rounded shadow max-h-56 overflow-auto z-50'
                 >
-                    {isLoading && (
-                        <li role='presentation' className='p-2 text-sm text-gray-500'>
-                            {t('common.loading') || 'Loading...'}
-                        </li>
-                    )}
-                    {suggestions.map((s, i) => (
-                        <li
-                            key={s.title}
-                            id={optionId(i)}
-                            role='option'
-                            aria-selected={i === activeIndex}
-                            className={`p-2 cursor-pointer text-sm ${i === activeIndex ? 'bg-gray-200' : 'hover:bg-gray-100'}`}
-                            onClick={() => handleSelectSuggestion(s.title)}
+                    <CommandInput
+                        value={query}
+                        onValueChange={(value) => {
+                            setQuery(value);
+                            setIsOpen(true);
+                        }}
+                        onBlur={() => setIsOpen(false)}
+                        onFocus={() => setIsOpen(true)}
+                        placeholder={t('pageViews.selectArticle')}
+                        aria-label={t('pageViews.selectArticle')}
+                    />
+                    {showList && (
+                        <CommandList
+                            // Keep focus in the input when clicking an option, so the click lands before the list closes
+                            onMouseDown={(e) => e.preventDefault()}
+                            className='absolute inset-x-0 top-full z-50 mt-1 rounded-md border bg-popover p-1 text-popover-foreground shadow-md'
                         >
-                            <div className='font-medium'>{s.title}</div>
-                            {s.url && <div className='text-xs text-gray-500'>{s.url}</div>}
+                            {isLoading && suggestions.length === 0 && (
+                                <div className='flex items-center gap-2 p-2 text-sm text-muted-foreground'>
+                                    <Spinner />
+                                    {t('common.loading')}
+                                </div>
+                            )}
+                            {suggestions.map((s) => (
+                                <CommandItem key={s.title} value={s.title} onSelect={() => addPage(s.title)} className='flex-col items-start gap-0'>
+                                    <div className='font-medium'>{s.title}</div>
+                                    {s.url && <div className='text-xs text-muted-foreground'>{s.url}</div>}
+                                </CommandItem>
+                            ))}
+                        </CommandList>
+                    )}
+                </Command>
+                <Button size='icon' aria-label={t('common.add')} onClick={() => addPage(query)}>
+                    <Plus />
+                </Button>
+            </div>
+
+            {pages.length > 0 ? (
+                <ul className='flex flex-wrap gap-2'>
+                    {pages.map((page, index) => (
+                        <li key={page}>
+                            <Badge variant='outline' className='gap-1 pe-1'>
+                                {pageNameDecoder(page)}
+                                <button
+                                    type='button'
+                                    onClick={() => deleteItemAtIndex(index)}
+                                    aria-label={t('common.remove', { name: pageNameDecoder(page) })}
+                                    className='rounded-full p-0.5 hover:bg-foreground/10'
+                                >
+                                    <X className='size-3' />
+                                </button>
+                            </Badge>
                         </li>
                     ))}
                 </ul>
-            </form>
-            <div className='list-none flex flex-wrap gap-1'>
-                {pages.map((page, index) => (
-                    <span
-                        key={index}
-                        className='border-1 solid flex justify-center text-[12px] items-center h-6 border-[#ccc] p-1 bg-blue-300 rounded-lg'
-                    >
-                        <span>{pageNameDecoder(page)}</span>
-                        <button onClick={() => deleteItemAtIndex(index)} className='flex justify-center text-[12px] bg-transparent !p-0'>
-                            <FontAwesomeIcon icon={faXmark} className='pl-1' />
-                        </button>
-                    </span>
-                ))}
-            </div>
-            {pages.length === 0 && <div className='text-white'>{t('common.noData')}</div>}
+            ) : (
+                <p className='text-sm text-muted-foreground'>{t('common.noData')}</p>
+            )}
         </div>
     );
 }

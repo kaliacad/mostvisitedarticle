@@ -1,17 +1,43 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import countries from '../../helpers/countriesIsoCodes';
 import getCountryName from '../../helpers/getCountryName';
-import { Menu } from '../common/Menu';
 import { useTranslation } from 'react-i18next';
+import { Label } from '../../shared/shadcn/label/label';
+import { Select } from '../../shared/shadcn/select/select';
+import { SelectTrigger } from '../../shared/shadcn/select/select-trigger';
+import { SelectValue } from '../../shared/shadcn/select/select-value';
+import { SelectContent } from '../../shared/shadcn/select/select-content';
+import { SelectItem } from '../../shared/shadcn/select/select-item';
+
+function Field({ id, label, value, options, onChange }) {
+    return (
+        <div className='flex flex-col gap-2'>
+            <Label htmlFor={id}>{label}</Label>
+            <Select value={value} onValueChange={onChange}>
+                <SelectTrigger id={id} className='w-full'>
+                    <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                    {options.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                        </SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+        </div>
+    );
+}
 
 export default function CountryPickList({ country, onChangeCountry, defaultCountry, continent, onChangeContinent, defaultContinent }) {
-    const countryRef = useRef(null);
     const { t, i18n } = useTranslation();
     const language = i18n.resolvedLanguage || i18n.language;
     const countryOptions = (countries[continent ?? defaultContinent] || [])
         .map((country) => ({ value: country.code, label: getCountryName(country.code, language) }))
         .sort((a, b) => a.label.localeCompare(b.label, language));
+    // A country outside the continent shows the continent's first country, as the old native select did
+    const shownCountry = countryOptions.some((option) => option.value === country) ? country : countryOptions[0]?.value;
 
     // Set the default country when the Component is mounted
     useEffect(() => {
@@ -22,37 +48,19 @@ export default function CountryPickList({ country, onChangeCountry, defaultCount
 
     // Update the country when the continent changes
     useEffect(() => {
-        onChangeCountry(countryRef.current.value);
+        onChangeCountry(shownCountry);
     }, [continent]);
 
-    const handleChangeCountry = (country) => {
-        onChangeCountry(country);
-    };
-
-    const handleChangeContinent = (continent) => {
-        onChangeContinent(continent);
-    };
-
     return (
-        <div className='country_select flex max-md:flex-col'>
-            <Menu
+        <>
+            <Field
+                id='continent'
                 label={t('form.continent')}
-                className='continent'
-                data={Object.keys(countries).map((el) => ({ value: el, label: el }))}
-                value={continent}
-                onChange={handleChangeContinent}
-                defaultValue={defaultContinent}
+                value={continent ?? defaultContinent}
+                options={Object.keys(countries).map((el) => ({ value: el, label: el }))}
+                onChange={onChangeContinent}
             />
-
-            <Menu
-                label={t('form.country')}
-                className='country'
-                data={countryOptions}
-                value={country}
-                onChange={handleChangeCountry}
-                defaultValue={defaultCountry}
-                ref={countryRef}
-            />
-        </div>
+            <Field id='country' label={t('form.country')} value={shownCountry} options={countryOptions} onChange={onChangeCountry} />
+        </>
     );
 }
