@@ -40,7 +40,7 @@ pnpm check:boundaries   # the import rules in AGENTS.md
 pnpm build     # must succeed
 ```
 
-CI runs `pnpm lint`, `pnpm check:boundaries` and `pnpm build` on every pull request.
+CI runs `pnpm lint`, `pnpm check:boundaries`, `pnpm test`, `pnpm build` and `pnpm test:e2e` on every pull request.
 
 ## 3. Commit (Git hooks)
 
