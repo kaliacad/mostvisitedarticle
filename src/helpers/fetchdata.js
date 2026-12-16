@@ -3,7 +3,7 @@ import { toast } from 'react-toastify';
 
 const axiosInstance = axios.create({
     headers: {
-        'User-Agent': 'MyApp/1.0 (Contact: tresorsawsawa@example.com)',
+        'Api-User-Agent': 'mostvisitedarticle/1.0 (https://github.com/kaliacad/mostvisitedarticle)',
     },
 });
 
