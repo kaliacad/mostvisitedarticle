@@ -1,7 +1,7 @@
 import { LayoutGrid, List } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { ToggleGroup } from '../../shared/shadcn/toggle-group/toggle-group';
-import { ToggleGroupItem } from '../../shared/shadcn/toggle-group/toggle-group-item';
+import { ToggleGroup } from '../../../shared/shadcn/toggle-group/toggle-group';
+import { ToggleGroupItem } from '../../../shared/shadcn/toggle-group/toggle-group-item';
 
 // Switches the results between cards ('card') and a table ('list')
 export default function ViewToggle({ view, onChange }) {

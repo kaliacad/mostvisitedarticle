@@ -1,4 +1,4 @@
-import countries from './countries';
+import countries from '../../../helpers/countries';
 
 const countryNamesByCode = Object.values(countries)
     .flat()

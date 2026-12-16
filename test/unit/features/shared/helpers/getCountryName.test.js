@@ -1,7 +1,7 @@
 // Tests getCountryName: names in several languages and the fallbacks for unknown codes and languages.
 // Leaves out the components that show the names, such as CountryPicker and ArticleCard.
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import getCountryName from '../../../src/helpers/getCountryName';
+import getCountryName from '../../../../../src/features/shared/helpers/getCountryName';
 
 describe('getCountryName', () => {
     afterEach(() => {

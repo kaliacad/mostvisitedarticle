@@ -3,7 +3,7 @@ import CountryPickList from './CountryPicker';
 import fetchLocation from '../../api/fetchLocation';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
-import DatePicker from './DatePicker';
+import DatePicker from '../../features/shared/components/DatePicker';
 import { Button } from '../../shared/shadcn/button/button';
 import { Label } from '../../shared/shadcn/label/label';
 import { Select } from '../../shared/shadcn/select/select';

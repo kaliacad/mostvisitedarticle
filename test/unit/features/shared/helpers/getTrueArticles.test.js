@@ -2,7 +2,7 @@
 // Leaves out isArticle's own rules, which isArticle.test.js covers. The site-info request is mocked, so no real API is called.
 import { beforeEach, describe, it, expect, vi } from 'vitest';
 import axios from 'axios';
-import getTrueArticles from '../../../src/helpers/getTrueArticles';
+import getTrueArticles from '../../../../../src/features/shared/helpers/getTrueArticles';
 
 vi.mock('axios');
 

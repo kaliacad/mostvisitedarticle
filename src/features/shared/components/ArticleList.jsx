@@ -1,13 +1,13 @@
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import getPageURL from '../../helpers/getPageUrl';
-import getCountryName from '../../helpers/getCountryName';
-import { Table } from '../../shared/shadcn/table/table';
-import { TableHeader } from '../../shared/shadcn/table/table-header';
-import { TableBody } from '../../shared/shadcn/table/table-body';
-import { TableRow } from '../../shared/shadcn/table/table-row';
-import { TableHead } from '../../shared/shadcn/table/table-head';
-import { TableCell } from '../../shared/shadcn/table/table-cell';
+import getPageURL from '../../../helpers/getPageUrl';
+import getCountryName from '../helpers/getCountryName';
+import { Table } from '../../../shared/shadcn/table/table';
+import { TableHeader } from '../../../shared/shadcn/table/table-header';
+import { TableBody } from '../../../shared/shadcn/table/table-body';
+import { TableRow } from '../../../shared/shadcn/table/table-row';
+import { TableHead } from '../../../shared/shadcn/table/table-head';
+import { TableCell } from '../../../shared/shadcn/table/table-cell';
 
 export default function ListArticlesResult({ articlesData }) {
     const { t, i18n } = useTranslation();

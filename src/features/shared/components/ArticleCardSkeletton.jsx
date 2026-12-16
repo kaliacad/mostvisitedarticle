@@ -1,5 +1,5 @@
-import { Card } from '../../shared/shadcn/card/card';
-import { Skeleton } from '../../shared/shadcn/skeleton/skeleton';
+import { Card } from '../../../shared/shadcn/card/card';
+import { Skeleton } from '../../../shared/shadcn/skeleton/skeleton';
 
 // Stands in for an article card while the articles load
 const ArticleCardSkeletton = () => {
