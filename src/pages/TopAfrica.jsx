@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchTopArticles } from '../api';
 import ArticleCard from '../components/ArticleView/ArticleCard';
-import countries from '../helpers/countriesIsoCodes';
+import countries from '../helpers/countries';
 import ListArticlesResult from '../components/ArticleView/ArticleList';
 import DatePicker from '../components/ArticleForm/DatePicker';
 import ArticleCardSkeletton from '../components/ArticleView/ArticleCardSkeletton';

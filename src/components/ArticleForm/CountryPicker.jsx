@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect } from 'react';
-import countries from '../../helpers/countriesIsoCodes';
+import countries from '../../helpers/countries';
 import getCountryName from '../../helpers/getCountryName';
 import { useTranslation } from 'react-i18next';
 import { Label } from '../../shared/shadcn/label/label';
