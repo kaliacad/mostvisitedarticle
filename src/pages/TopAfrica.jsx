@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchTopArticles } from '../api';
-import ArticleCard from '../components/ArticleView/ArticleCard';
+import ArticleCard from '../features/shared/components/ArticleCard';
 import countries from '../helpers/countries';
-import ListArticlesResult from '../components/ArticleView/ArticleList';
-import DatePicker from '../components/ArticleForm/DatePicker';
-import ArticleCardSkeletton from '../components/ArticleView/ArticleCardSkeletton';
-import getTrueArticles from '../helpers/getTrueArticles';
-import Pagination from '../components/common/Pagination';
+import ListArticlesResult from '../features/shared/components/ArticleList';
+import DatePicker from '../features/shared/components/DatePicker';
+import ArticleCardSkeletton from '../features/shared/components/ArticleCardSkeletton';
+import getTrueArticles from '../features/shared/helpers/getTrueArticles';
+import Pagination from '../features/shared/components/Pagination';
 import runWithLimit from '../helpers/runWithLimit';
-import getCountryName from '../helpers/getCountryName';
-import ViewToggle from '../components/common/ViewToggle';
+import getCountryName from '../features/shared/helpers/getCountryName';
+import ViewToggle from '../features/shared/components/ViewToggle';
 import { Spinner } from '../shared/shadcn/spinner/spinner';
 
 const africanCountries = countries.Africa;

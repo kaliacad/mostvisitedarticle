@@ -1,20 +1,20 @@
-import getPageURL from '../../helpers/getPageUrl';
+import getPageURL from '../../../helpers/getPageUrl';
 // import fetchImageFromArticle from '../../api/fetchImageFromArticle';
-import fetchArticleImage, { DEFAULT_IMAGE } from '../../api/fetchArticleImage';
+import fetchArticleImage, { DEFAULT_IMAGE } from '../wikimedia/fetchArticleImage';
 import { FileText } from 'lucide-react';
-import fetchArticleEditor from '../../api/fetchArticleEditor';
-import pageNameDecoder from '../../helpers/pageNameDecoder';
+import fetchArticleEditor from '../wikimedia/fetchArticleEditor';
+import pageNameDecoder from '../../../helpers/pageNameDecoder';
 import { useEffect, useRef, useState } from 'react';
-import fetchArticleDescription from '../../api/fetchArticleDescription';
+import fetchArticleDescription from '../wikimedia/fetchArticleDescription';
 import { useTranslation } from 'react-i18next';
-import getCountryName from '../../helpers/getCountryName';
-import { Button } from '../../shared/shadcn/button/button';
-import { Card } from '../../shared/shadcn/card/card';
-import { CardHeader } from '../../shared/shadcn/card/card-header';
-import { CardTitle } from '../../shared/shadcn/card/card-title';
-import { CardDescription } from '../../shared/shadcn/card/card-description';
-import { CardContent } from '../../shared/shadcn/card/card-content';
-import { CardFooter } from '../../shared/shadcn/card/card-footer';
+import getCountryName from '../helpers/getCountryName';
+import { Button } from '../../../shared/shadcn/button/button';
+import { Card } from '../../../shared/shadcn/card/card';
+import { CardHeader } from '../../../shared/shadcn/card/card-header';
+import { CardTitle } from '../../../shared/shadcn/card/card-title';
+import { CardDescription } from '../../../shared/shadcn/card/card-description';
+import { CardContent } from '../../../shared/shadcn/card/card-content';
+import { CardFooter } from '../../../shared/shadcn/card/card-footer';
 
 const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode, language }) => {
     const [url, setUrl] = useState(null);

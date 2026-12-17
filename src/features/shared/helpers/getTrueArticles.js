@@ -1,5 +1,5 @@
-import getWikiInfo from '../api/getWikiInfo';
-import isArticle from './isArticle';
+import getWikiInfo from '../wikimedia/getWikiInfo';
+import isArticle from '../../../helpers/isArticle';
 
 const getTrueArticles = async (articles) => {
     const articlesWithWikiInfo = await Promise.all(

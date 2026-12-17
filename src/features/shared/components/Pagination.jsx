@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '../../shared/shadcn/button/button';
+import { Button } from '../../../shared/shadcn/button/button';
 
 /*
 This component needs some props as this one:
