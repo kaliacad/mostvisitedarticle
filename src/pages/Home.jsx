@@ -5,7 +5,7 @@ import ArticleCard from '../features/shared/components/ArticleCard';
 import fetchArticles from '../helpers/fetchdata';
 import Pagination from '../features/shared/components/Pagination';
 import SearchBar from '../components/common/SearchBar';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import ArticleCardSkeletton from '../features/shared/components/ArticleCardSkeletton';
 import getTrueArticles from '../features/shared/helpers/getTrueArticles';
 import getCountryName from '../features/shared/helpers/getCountryName';
@@ -68,46 +68,13 @@ function App() {
             } catch (error) {
                 const isNotFound = error.response?.status === 404;
                 if (isNotFound) {
-                    toast.info(t('common.noResultsForFilters'), {
-                        autoClose: 5000,
-                        position: 'bottom-center',
-                        hideProgressBar: true,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                        draggable: true,
-                        progress: undefined,
-                        theme: 'light',
-                    });
+                    toast.info(t('common.noResultsForFilters'), { position: 'bottom-center' });
                 } else if (typeof error === 'string') {
-                    toast.error(error, {
-                        autoClose: 1000,
-                        position: 'bottom-center',
-                        hideProgressBar: true,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                        draggable: true,
-                        progress: undefined,
-                        theme: 'light',
-                    });
+                    toast.error(error, { position: 'bottom-center', duration: 1000 });
                 } else if (error.code === 'ECONNABORTED') {
-                    toast.error(t('common.requestTimeout'), {
-                        autoClose: false,
-                        position: 'bottom-center',
-                        hideProgressBar: true,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                    });
+                    toast.error(t('common.requestTimeout'), { position: 'bottom-center', duration: Infinity });
                 } else {
-                    toast.error(t('common.somethingWentWrong'), {
-                        autoClose: 5000,
-                        position: 'bottom-center',
-                        hideProgressBar: true,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                        draggable: true,
-                        progress: undefined,
-                        theme: 'light',
-                    });
+                    toast.error(t('common.somethingWentWrong'), { position: 'bottom-center' });
                 }
                 setArticles([]);
             } finally {
@@ -126,17 +93,7 @@ function App() {
     }, [linkValues, handleSubmit]);
 
     async function handleCopyUrl() {
-        await navigator.clipboard.writeText(newUrl).then(() =>
-            toast.success(t('common.linkCopied'), {
-                position: 'top-center',
-                hideProgressBar: true,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                theme: 'dark',
-            }),
-        );
+        await navigator.clipboard.writeText(newUrl).then(() => toast.success(t('common.linkCopied'), { position: 'top-center' }));
     }
 
     const exportToCSV = () => {
