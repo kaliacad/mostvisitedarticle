@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'lucide-react';
 import PageViewsContext from './Context';
 import Interval from './Interval';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { Button } from '../../shared/shadcn/button/button';
 import { Card } from '../../shared/shadcn/card/card';
 import { CardHeader } from '../../shared/shadcn/card/card-header';
@@ -42,9 +42,7 @@ const OptionsForm = () => {
     const { t } = useTranslation();
 
     const handleCopyUrl = () => {
-        navigator.clipboard
-            .writeText(link)
-            .then(() => toast.success(t('common.linkCopied'), { position: 'top-center', hideProgressBar: true, theme: 'dark' }));
+        navigator.clipboard.writeText(link).then(() => toast.success(t('common.linkCopied'), { position: 'top-center' }));
     };
 
     return (

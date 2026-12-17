@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import CountryPickList from './CountryPicker';
 import fetchLocation from '../../api/fetchLocation';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import DatePicker from '../../features/shared/components/DatePicker';
 import { Button } from '../../shared/shadcn/button/button';
@@ -38,13 +38,7 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
                     country: countryCode,
                 }));
             } catch (error) {
-                toast.error(t('form.errorLocation'), {
-                    autoClose: false,
-                    position: 'top-right',
-                    hideProgressBar: true,
-                    draggable: true,
-                    progress: undefined,
-                });
+                toast.error(t('form.errorLocation'), { position: 'top-right', duration: Infinity });
             }
         };
 
@@ -55,23 +49,11 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
                     getLocation(latitude, longitude);
                 },
                 () => {
-                    toast.error(t('form.errorGeolocation'), {
-                        autoClose: false,
-                        position: 'top-right',
-                        hideProgressBar: true,
-                        draggable: true,
-                        progress: undefined,
-                    });
+                    toast.error(t('form.errorGeolocation'), { position: 'top-right', duration: Infinity });
                 },
             );
         } else {
-            toast.error(t('form.geolocationNotSupported'), {
-                autoClose: false,
-                position: 'top-right',
-                hideProgressBar: true,
-                draggable: true,
-                progress: undefined,
-            });
+            toast.error(t('form.geolocationNotSupported'), { position: 'top-right', duration: Infinity });
         }
     }, [t, initialValues]);
 
@@ -126,11 +108,7 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
         const errors = validateForm();
         if (Object.keys(errors).length > 0) {
             setFormErrors(errors);
-            toast.error(errors.date, {
-                position: 'top-center',
-                draggable: true,
-                progress: undefined,
-            });
+            toast.error(errors.date, { position: 'top-center' });
         } else {
             setFormErrors({});
             const [year, month, day] = form.date.split('-');

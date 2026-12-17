@@ -194,3 +194,11 @@
         --color-ring: var(--blue-400);
     }
 }
+
+/* Sonner's toaster reads shadcn's unprefixed names, which Tailwind's @theme roles don't define */
+:root {
+    --popover: var(--color-popover);
+    --popover-foreground: var(--color-popover-foreground);
+    --border: var(--color-border);
+    --radius: var(--radius-md);
+}

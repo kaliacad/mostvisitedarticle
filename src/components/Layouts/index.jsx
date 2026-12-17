@@ -1,10 +1,10 @@
-import 'react-toastify/dist/ReactToastify.css';
 import { useState, useEffect, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import NavBar from './NavBar';
 import { Footer } from './footer';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'sonner';
+import { Toaster } from '../../shared/shadcn/sonner/toaster';
 import { Spinner } from '../../shared/shadcn/spinner/spinner';
 
 // Shown while a lazily loaded page is downloading
@@ -41,16 +41,7 @@ export default function Layout() {
                 const fileUrl = `https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title)}`;
                 setImageCredit({ author, license, url: fileUrl });
             } catch (error) {
-                toast.error('Error fetching the featured images', {
-                    position: 'top-right',
-                    hideProgressBar: true,
-                    closeOnClick: true,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    theme: 'light',
-                    autoClose: false,
-                });
+                toast.error('Error fetching the featured images', { position: 'top-right', duration: Infinity });
             }
         }
         fetchFeaturedImages();
@@ -69,7 +60,7 @@ export default function Layout() {
                 </div>
             </main>
             <Footer imageCredit={imageCredit} />
-            <ToastContainer />
+            <Toaster closeButton duration={5000} />
         </div>
     );
 }
