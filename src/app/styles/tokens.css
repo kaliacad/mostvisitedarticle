@@ -105,6 +105,9 @@
     --color-warning-soft: var(--amber-50);
     --color-border: var(--neutral-200);
     --color-input: var(--neutral-500);
+    /* Select's trigger fill: none in light, a tint of the input colour in dark */
+    --color-field: transparent;
+    --color-field-hover: transparent;
     --color-ring: var(--blue-800);
 
     /* shadcn's components use these two directly (text on destructive buttons, dialog overlay) */
@@ -191,6 +194,8 @@
         --color-warning-soft: var(--amber-950);
         --color-border: var(--neutral-800);
         --color-input: var(--neutral-500);
+        --color-field: color-mix(in oklab, var(--color-input) 30%, transparent);
+        --color-field-hover: color-mix(in oklab, var(--color-input) 50%, transparent);
         --color-ring: var(--blue-400);
     }
 }

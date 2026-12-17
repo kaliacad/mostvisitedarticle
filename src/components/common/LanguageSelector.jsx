@@ -27,11 +27,10 @@ export default function LanguageSelector() {
 
     return (
         <Select value={i18n.resolvedLanguage || 'en'} onValueChange={(lng) => i18n.changeLanguage(lng)}>
-            {/* shadcn's trigger has its own dark background, which would fade it on the navigation bar */}
             <SelectTrigger
                 size='sm'
                 aria-label='Language'
-                className='border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80 dark:bg-secondary dark:hover:bg-secondary/80'
+                className='border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80'
             >
                 <Globe />
                 <SelectValue />
