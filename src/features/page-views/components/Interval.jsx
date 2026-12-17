@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import PageViewsContext from './Context';
-import DatePicker from '../../features/shared/components/DatePicker';
+import DatePicker from '../../shared/components/DatePicker';
 
 // Helper function to format date strings as YYYYMMDD
 const stringifyDate = (date) => {

@@ -2,14 +2,14 @@ import { useContext, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Plus, X } from 'lucide-react';
 import PageViewsContext from './Context';
-import pageNameDecoder from '../../helpers/pageNameDecoder';
-import { Badge } from '../../shared/shadcn/badge/badge';
-import { Button } from '../../shared/shadcn/button/button';
-import { Command } from '../../shared/shadcn/command/command';
-import { CommandInput } from '../../shared/shadcn/command/command-input';
-import { CommandList } from '../../shared/shadcn/command/command-list';
-import { CommandItem } from '../../shared/shadcn/command/command-item';
-import { Spinner } from '../../shared/shadcn/spinner/spinner';
+import pageNameDecoder from '../../../helpers/pageNameDecoder';
+import { Badge } from '../../../shared/shadcn/badge/badge';
+import { Button } from '../../../shared/shadcn/button/button';
+import { Command } from '../../../shared/shadcn/command/command';
+import { CommandInput } from '../../../shared/shadcn/command/command-input';
+import { CommandList } from '../../../shared/shadcn/command/command-list';
+import { CommandItem } from '../../../shared/shadcn/command/command-item';
+import { Spinner } from '../../../shared/shadcn/spinner/spinner';
 
 export default function Pages() {
     const { pages, setPages, project } = useContext(PageViewsContext);

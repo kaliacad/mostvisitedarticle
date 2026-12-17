@@ -1,8 +1,8 @@
-import OptionsForm from '../components/PageViews/OptionsForm';
-import ArticlesGraph from '../components/PageViews/Graph';
-import PageViewsContext from '../components/PageViews/Context';
-import Pages from '../components/PageViews/Pages';
-import usePageViewsParams from '../hooks/usePageViewsParams';
+import OptionsForm from './components/OptionsForm';
+import ArticlesGraph from './components/Graph';
+import PageViewsContext from './components/Context';
+import Pages from './components/Pages';
+import usePageViewsParams from './hooks/usePageViewsParams';
 
 export default function PageViews() {
     const pageViewsParams = usePageViewsParams();
