@@ -1,14 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect } from 'react';
-import countries from '../../helpers/countries';
-import getCountryName from '../../features/shared/helpers/getCountryName';
+import countries from '../../../helpers/countries';
+import getCountryName from '../../shared/helpers/getCountryName';
 import { useTranslation } from 'react-i18next';
-import { Label } from '../../shared/shadcn/label/label';
-import { Select } from '../../shared/shadcn/select/select';
-import { SelectTrigger } from '../../shared/shadcn/select/select-trigger';
-import { SelectValue } from '../../shared/shadcn/select/select-value';
-import { SelectContent } from '../../shared/shadcn/select/select-content';
-import { SelectItem } from '../../shared/shadcn/select/select-item';
+import { Label } from '../../../shared/shadcn/label/label';
+import { Select } from '../../../shared/shadcn/select/select';
+import { SelectTrigger } from '../../../shared/shadcn/select/select-trigger';
+import { SelectValue } from '../../../shared/shadcn/select/select-value';
+import { SelectContent } from '../../../shared/shadcn/select/select-content';
+import { SelectItem } from '../../../shared/shadcn/select/select-item';
 
 function Field({ id, label, value, options, onChange }) {
     return (
@@ -30,7 +30,7 @@ function Field({ id, label, value, options, onChange }) {
     );
 }
 
-export default function CountryPickList({ country, onChangeCountry, defaultCountry, continent, onChangeContinent, defaultContinent }) {
+export default function CountryPicker({ country, onChangeCountry, defaultCountry, continent, onChangeContinent, defaultContinent }) {
     const { t, i18n } = useTranslation();
     const language = i18n.resolvedLanguage || i18n.language;
     const countryOptions = (countries[continent ?? defaultContinent] || [])
