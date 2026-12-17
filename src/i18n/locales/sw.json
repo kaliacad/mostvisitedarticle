@@ -3,7 +3,8 @@
     "home": "Nyumbani",
     "topAfrica": "Bora Afrika",
     "pageViews": "Macho ya Ukurasa",
-    "subtitle": "- makala zinazotembelewa zaidi kwa nchi"
+    "subtitle": "- makala zinazotembelewa zaidi kwa nchi",
+    "menu": "Menyu"
   },
   "home": {
     "title": "Makala Zinazotembelewa Zaidi",
@@ -22,7 +23,8 @@
     "selectCountry": "Chagua Nchi",
     "selectArticle": "Chagua Makala",
     "selectInterval": "Chagua Muda",
-    "viewGraph": "Tazama Grafu"
+    "viewGraph": "Tazama Grafu",
+    "copyLink": "Nakili kiungo"
   },
   "common": {
     "loading": "Inapakia...",
@@ -41,7 +43,11 @@
     "permanentLink": "Kiungo cha kudumu",
     "linkCopied": "Kiungo kimekiliwa kwenye clipboard!",
     "requestTimeout": "Ombi limeisha. Tafadhali jaribu tena.",
-    "noResultsForFilters": "Hakuna matokeo yaliyopatikana kwa vichungi vilivyochaguliwa."
+    "noResultsForFilters": "Hakuna matokeo yaliyopatikana kwa vichungi vilivyochaguliwa.",
+    "add": "Ongeza",
+    "remove": "Ondoa {{name}}",
+    "cardView": "Kadi",
+    "listView": "Orodha"
   },
   "article": {
     "description": "Maelezo",
