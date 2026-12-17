@@ -1,16 +1,16 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import CountryPickList from './CountryPicker';
-import fetchLocation from '../../api/fetchLocation';
+import CountryPicker from './CountryPicker';
+import fetchLocation from '../wikimedia/fetchLocation';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import DatePicker from '../../features/shared/components/DatePicker';
-import { Button } from '../../shared/shadcn/button/button';
-import { Label } from '../../shared/shadcn/label/label';
-import { Select } from '../../shared/shadcn/select/select';
-import { SelectTrigger } from '../../shared/shadcn/select/select-trigger';
-import { SelectValue } from '../../shared/shadcn/select/select-value';
-import { SelectContent } from '../../shared/shadcn/select/select-content';
-import { SelectItem } from '../../shared/shadcn/select/select-item';
+import DatePicker from '../../shared/components/DatePicker';
+import { Button } from '../../../shared/shadcn/button/button';
+import { Label } from '../../../shared/shadcn/label/label';
+import { Select } from '../../../shared/shadcn/select/select';
+import { SelectTrigger } from '../../../shared/shadcn/select/select-trigger';
+import { SelectValue } from '../../../shared/shadcn/select/select-value';
+import { SelectContent } from '../../../shared/shadcn/select/select-content';
+import { SelectItem } from '../../../shared/shadcn/select/select-item';
 
 const ArticleForm = ({ onSubmit, loading, initialValues }) => {
     const [formErrors, setFormErrors] = useState({});
@@ -121,7 +121,7 @@ const ArticleForm = ({ onSubmit, loading, initialValues }) => {
             <p className='text-sm text-muted-foreground'>{t('form.fillForm')}</p>
 
             <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-                <CountryPickList
+                <CountryPicker
                     country={country}
                     onChangeCountry={(country) => {
                         setForm({ ...form, country });
