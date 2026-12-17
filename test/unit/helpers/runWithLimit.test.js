@@ -5,13 +5,20 @@ describe('runWithLimit', () => {
     it('respects the concurrency limit', async () => {
         const running = [];
         const maxConcurrent = [];
+        let release;
+        const gate = new Promise((resolve) => {
+            release = resolve;
+        });
         const task = async () => {
             running.push(1);
             maxConcurrent.push(running.length);
-            await new Promise((resolve) => setTimeout(resolve, 10));
+            await gate;
             running.pop();
         };
-        await runWithLimit([1, 2, 3, 4], 2, task);
+        const p = runWithLimit([1, 2, 3, 4], 2, task);
+        await Promise.resolve(); // let the first two workers start
+        release();
+        await p;
         expect(Math.max(...maxConcurrent)).toBeLessThanOrEqual(2);
     });
 
