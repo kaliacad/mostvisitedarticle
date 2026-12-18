@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import runWithLimit from '../../../src/helpers/runWithLimit';
+import runWithLimit from '../../../../src/features/top-africa/helpers/runWithLimit';
 
 describe('runWithLimit', () => {
     it('respects the concurrency limit', async () => {
