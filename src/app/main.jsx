@@ -1,8 +1,8 @@
 import ReactDOM from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
-import './styles/index.css';
-import router from './routers';
-import i18n from './i18n/i18n';
+import '../styles/index.css';
+import router from './routers/router.jsx';
+import i18n from './i18n/i18n.js';
 
 const updateDir = () => {
     document.documentElement.dir = i18n.dir();
