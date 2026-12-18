@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { todayDay, todayMonth, todayYear } from '../helpers/dateNowSpliter';
+import { todayDay, todayMonth, todayYear } from '../../../helpers/dateNowSpliter';
 
 const fetchPageViewsCount = async (specification) => {
     const {

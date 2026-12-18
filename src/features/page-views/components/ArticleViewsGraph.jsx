@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Line } from 'react-chartjs-2';
 import { Chart, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
 import PageViewsContext from './Context';
-import fetchPageViewsCount from '../../api/fetchPageViewsCount';
-import { Card } from '../../shared/shadcn/card/card';
-import { CardHeader } from '../../shared/shadcn/card/card-header';
-import { CardTitle } from '../../shared/shadcn/card/card-title';
-import { CardContent } from '../../shared/shadcn/card/card-content';
-import { Spinner } from '../../shared/shadcn/spinner/spinner';
+import fetchPageViewsCount from '../wikimedia/fetchPageViewsCount';
+import { Card } from '../../../shared/shadcn/card/card';
+import { CardHeader } from '../../../shared/shadcn/card/card-header';
+import { CardTitle } from '../../../shared/shadcn/card/card-title';
+import { CardContent } from '../../../shared/shadcn/card/card-content';
+import { Spinner } from '../../../shared/shadcn/spinner/spinner';
 
 Chart.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 

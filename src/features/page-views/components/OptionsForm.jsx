@@ -4,18 +4,18 @@ import { Link } from 'lucide-react';
 import PageViewsContext from './Context';
 import Interval from './Interval';
 import { toast } from 'sonner';
-import { Button } from '../../shared/shadcn/button/button';
-import { Card } from '../../shared/shadcn/card/card';
-import { CardHeader } from '../../shared/shadcn/card/card-header';
-import { CardTitle } from '../../shared/shadcn/card/card-title';
-import { CardContent } from '../../shared/shadcn/card/card-content';
-import { Input } from '../../shared/shadcn/input/input';
-import { Label } from '../../shared/shadcn/label/label';
-import { Select } from '../../shared/shadcn/select/select';
-import { SelectTrigger } from '../../shared/shadcn/select/select-trigger';
-import { SelectValue } from '../../shared/shadcn/select/select-value';
-import { SelectContent } from '../../shared/shadcn/select/select-content';
-import { SelectItem } from '../../shared/shadcn/select/select-item';
+import { Button } from '../../../shared/shadcn/button/button';
+import { Card } from '../../../shared/shadcn/card/card';
+import { CardHeader } from '../../../shared/shadcn/card/card-header';
+import { CardTitle } from '../../../shared/shadcn/card/card-title';
+import { CardContent } from '../../../shared/shadcn/card/card-content';
+import { Input } from '../../../shared/shadcn/input/input';
+import { Label } from '../../../shared/shadcn/label/label';
+import { Select } from '../../../shared/shadcn/select/select';
+import { SelectTrigger } from '../../../shared/shadcn/select/select-trigger';
+import { SelectValue } from '../../../shared/shadcn/select/select-value';
+import { SelectContent } from '../../../shared/shadcn/select/select-content';
+import { SelectItem } from '../../../shared/shadcn/select/select-item';
 
 function SelectField({ id, label, value, onChange, options }) {
     return (
