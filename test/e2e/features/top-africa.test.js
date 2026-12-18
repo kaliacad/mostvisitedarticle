@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { mockApi } from './mockApi';
+import { mockApi } from '../mockApi';
 
 const TOP_PER_COUNTRY = 'https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/**';
 const AFRICAN_COUNTRIES = 54;
-const topArticles = readFileSync(new URL('./fixtures/top-per-country.json', import.meta.url), 'utf8');
+const topArticles = readFileSync(new URL('../fixtures/top-per-country.json', import.meta.url), 'utf8');
 
 const countryOf = (route) => new URL(route.request().url()).pathname.split('/')[6];
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
