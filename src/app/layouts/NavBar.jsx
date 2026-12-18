@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Bug, ChevronDown, Code, Copyright, MenuIcon, MessageSquare, Users, X } from 'lucide-react';
-import LanguageSelector from '../common/LanguageSelector';
-import { cn } from '../../shared/shadcn/utils/cn';
-import { Button } from '../../shared/shadcn/button/button';
-import { DropdownMenu } from '../../shared/shadcn/dropdown-menu/dropdown-menu';
-import { DropdownMenuTrigger } from '../../shared/shadcn/dropdown-menu/dropdown-menu-trigger';
-import { DropdownMenuContent } from '../../shared/shadcn/dropdown-menu/dropdown-menu-content';
-import { DropdownMenuItem } from '../../shared/shadcn/dropdown-menu/dropdown-menu-item';
+import LanguageSelector from '../../components/common/LanguageSelector.jsx';
+import { cn } from '../../shared/shadcn/utils/cn.js';
+import { Button } from '../../shared/shadcn/button/button.jsx';
+import { DropdownMenu } from '../../shared/shadcn/dropdown-menu/dropdown-menu.jsx';
+import { DropdownMenuTrigger } from '../../shared/shadcn/dropdown-menu/dropdown-menu-trigger.jsx';
+import { DropdownMenuContent } from '../../shared/shadcn/dropdown-menu/dropdown-menu-content.jsx';
+import { DropdownMenuItem } from '../../shared/shadcn/dropdown-menu/dropdown-menu-item.jsx';
 
 const HELP_LINKS = [
     { href: 'https://meta.wikimedia.org/wiki/Emi_Solution', icon: BookOpen, label: 'common.documentation' },

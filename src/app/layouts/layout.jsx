@@ -1,11 +1,11 @@
 import { useState, useEffect, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import NavBar from './NavBar';
-import { Footer } from './footer';
+import NavBar from './NavBar.jsx';
+import { Footer } from './footer.jsx';
 import { toast } from 'sonner';
-import { Toaster } from '../../shared/shadcn/sonner/toaster';
-import { Spinner } from '../../shared/shadcn/spinner/spinner';
+import { Toaster } from '../../shared/shadcn/sonner/toaster.jsx';
+import { Spinner } from '../../shared/shadcn/spinner/spinner.jsx';
 
 // Shown while a lazily loaded page is downloading
 function PageLoading() {
