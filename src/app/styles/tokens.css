@@ -165,6 +165,12 @@
 
     --container-7xl: 80rem;
 
+    /* The page loader's height */
+    --min-height-half-screen: 50vh;
+
+    /* A label column as wide as its longest label, then the values */
+    --grid-template-columns-label-value: auto 1fr;
+
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }

@@ -115,7 +115,7 @@ const ArticleCard = ({ article, project, views_ceil, rank, country, countryCode,
             </CardHeader>
 
             <CardContent className='flex-1 px-4 pt-4'>
-                <dl className='grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm'>
+                <dl className='grid grid-cols-label-value gap-x-4 gap-y-1 text-sm'>
                     {details.map(([term, value]) => (
                         <div key={term} className='contents'>
                             <dt className='text-muted-foreground'>{term}</dt>

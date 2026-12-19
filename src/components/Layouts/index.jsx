@@ -11,7 +11,7 @@ import { Spinner } from '../../shared/shadcn/spinner/spinner';
 function PageLoading() {
     const { t } = useTranslation();
     return (
-        <div role='status' aria-live='polite' className='flex min-h-[50vh] items-center justify-center gap-2 text-muted-foreground'>
+        <div role='status' aria-live='polite' className='flex min-h-half-screen items-center justify-center gap-2 text-muted-foreground'>
             <Spinner aria-hidden='true' />
             {t('common.loading')}
         </div>
