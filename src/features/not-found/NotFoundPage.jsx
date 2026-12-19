@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Button } from '../shared/shadcn/button/button';
+import { Button } from '../../shared/shadcn/button/button';
 
-const NotFound = () => {
+const NotFoundPage = () => {
     const { t } = useTranslation();
     const navigation = useNavigate();
     const handleClick = () => navigation('/');
@@ -15,4 +15,4 @@ const NotFound = () => {
     );
 };
 
-export default NotFound;
+export default NotFoundPage;
