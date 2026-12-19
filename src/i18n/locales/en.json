@@ -12,10 +12,11 @@
     "searchPlaceholder": "Search articles..."
   },
   "topAfrica": {
-    "title": "Top Articles in Africa",
+    "title": "Top Wikimedia Articles in Africa",
     "description": "Most visited articles in African countries",
     "progress": "Loading countries: {{done}} of {{total}}",
-    "failedCountries": "Couldn't load these countries: {{countries}}"
+    "failedCountries": "Couldn't load these countries: {{countries}}",
+    "noArticles": "No articles were found for this day."
   },
   "pageViews": {
     "title": "Article Page Views",

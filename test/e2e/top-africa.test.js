@@ -60,5 +60,5 @@ test('a failed country does not block the others and is reported', async ({ page
 
     await expect(page.locator('.article-title', { hasText: 'Kinshasa' })).toBeVisible();
     await expect(page.locator('[data-load-status]')).toHaveText("Couldn't load these countries: Kenya and Nigeria");
-    await expect(page.getByText('No Article Post')).toHaveCount(0);
+    await expect(page.getByText('No articles were found for this day.')).toHaveCount(0);
 });
