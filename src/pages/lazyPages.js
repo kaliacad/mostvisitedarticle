@@ -4,4 +4,4 @@ import { lazy } from 'react';
 // Home is the landing page and is imported directly.
 export const PageViews = lazy(() => import('../features/page-views/PageViewsPage.jsx'));
 export const TopAfrica = lazy(() => import('./TopAfrica.jsx'));
-export const NotFound = lazy(() => import('./NotFound.jsx'));
+export const NotFound = lazy(() => import('../features/not-found/NotFoundPage.jsx'));
