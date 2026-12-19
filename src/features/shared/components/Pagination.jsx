@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '../../../shared/shadcn/button/button';
 
@@ -15,6 +16,8 @@ Testez la fonctionnalité avec la route "/exemple_pagination"
 
 // Set resetOnItemsChange to false for a list that grows while it loads, so the reader stays on their page
 const Pagination = ({ items, itemsPerPage, onPageChange, onCurrentChange, currentPage, totalPages, resetOnItemsChange = true }) => {
+    const { t } = useTranslation();
+
     useEffect(() => {
         if (resetOnItemsChange) onCurrentChange(1);
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -39,7 +42,7 @@ const Pagination = ({ items, itemsPerPage, onPageChange, onCurrentChange, curren
     };
 
     return (
-        <nav aria-label='Pagination' className='flex items-center justify-center gap-4'>
+        <nav aria-label={t('common.pagination')} className='flex items-center justify-center gap-4'>
             <Button variant='outline' size='sm' onClick={handlePrevious} disabled={currentPage === 1}>
                 <ChevronLeft className='rtl:rotate-180' />
                 Previous

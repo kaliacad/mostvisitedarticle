@@ -23,13 +23,13 @@ const languages = [
 ];
 
 export default function LanguageSelector() {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     return (
         <Select value={i18n.resolvedLanguage || 'en'} onValueChange={(lng) => i18n.changeLanguage(lng)}>
             <SelectTrigger
                 size='sm'
-                aria-label='Language'
+                aria-label={t('nav.language')}
                 className='border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80'
             >
                 <Globe />
