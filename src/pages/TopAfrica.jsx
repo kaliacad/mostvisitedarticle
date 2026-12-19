@@ -117,7 +117,7 @@ export default function Africa() {
         <div className='flex flex-col gap-6'>
             <div className='flex flex-wrap items-end justify-between gap-4'>
                 <div className='flex flex-col gap-1'>
-                    <h1 className='text-3xl font-medium tracking-tighter'>Top Wikimedia Articles in Africa</h1>
+                    <h1 className='text-3xl font-medium tracking-tighter'>{t('topAfrica.title')}</h1>
                     <p className='text-muted-foreground'>Top Africa Article: {`${date.day}/${date.month}/${date.year}`}</p>
                 </div>
                 <div className='flex flex-wrap items-end gap-2'>
@@ -175,7 +175,7 @@ export default function Africa() {
                 ) : (
                     <ListArticlesResult articlesData={currentArticles} />
                 ))}
-            {!loading && data.length === 0 && <p className='text-center text-muted-foreground'>No Article Post</p>}
+            {!loading && data.length === 0 && <p className='text-center text-muted-foreground'>{t('topAfrica.noArticles')}</p>}
 
             <Pagination
                 items={data}
